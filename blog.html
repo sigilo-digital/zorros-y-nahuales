@@ -12,7 +12,6 @@
        ========================================================= */
     .barra-amoxtli,
     .cabecera-tlacuilolli,
-    .tapa-codice-wrapper,
     .biombo-codice,
     .grid-folios-cuadrados,
     .folio-escena-3d,
@@ -21,7 +20,6 @@
     }
 
     .cabecera-tlacuilolli,
-    .tapa-codice-wrapper,
     .biombo-codice,
     .grid-folios-cuadrados {
       border: none !important;
@@ -29,11 +27,15 @@
       box-shadow: none !important;
     }
 
-    .barra-amoxtli {
-      position: relative;
-      padding: 1.2rem 1.5rem 0.6rem;
+    /* Sobrescribe position:absolute de .barra-superior para que no tape el título */
+    header.barra-superior.barra-amoxtli {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      padding: 1.2rem 1.5rem 0.6rem !important;
       background: transparent !important;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
     /* =========================================================
@@ -42,7 +44,7 @@
     .cabecera-tlacuilolli {
       max-width: 980px;
       margin: 0 auto;
-      padding: 2.2rem 5% 0.8rem;
+      padding: 1.4rem 5% 0.8rem;
       text-align: center;
     }
 
@@ -79,7 +81,7 @@
        ========================================================= */
     .controles-codice {
       max-width: 980px;
-      margin: 1.6rem auto 2rem;
+      margin: 1.5rem auto 2.2rem;
       padding: 0 5%;
       display: flex;
       flex-direction: column;
@@ -130,93 +132,7 @@
     }
 
     /* =========================================================
-       3. TAPA DEL CÓDICE (DESPLIEGA LOS SIGUIENTES 3 FOLIOS)
-       ========================================================= */
-    .tapa-codice-wrapper {
-      max-width: 1120px;
-      margin: 0 auto 2rem;
-      padding: 0 5%;
-    }
-
-    .tapa-codice {
-      background-color: var(--superficie);
-      background-image: var(--textura-obsidiana);
-      border: 1.5px solid var(--acento);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
-      padding: 1.6rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-      transition: all 0.5s ease;
-    }
-
-    .tapa-codice-info {
-      display: flex;
-      align-items: center;
-      gap: 1.1rem;
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .nudo-ritual {
-      width: 44px;
-      height: 44px;
-      border: 1.5px solid var(--acento);
-      transform: rotate(45deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: rgba(230, 0, 126, 0.12);
-    }
-
-    .nudo-ritual span {
-      transform: rotate(-45deg);
-      font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.15rem;
-      color: var(--texto);
-    }
-
-    .tapa-codice-texto h2 {
-      font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 400;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--texto);
-      margin: 0 0 0.2rem;
-    }
-
-    .tapa-codice-texto p {
-      font-size: 0.85rem;
-      font-weight: 300;
-      color: var(--texto-suave);
-      margin: 0;
-    }
-
-    .btn-desatar {
-      background: rgba(230, 0, 126, 0.18);
-      border: 1.5px solid var(--acento);
-      color: var(--texto);
-      padding: 0.65rem 1.35rem;
-      font-family: 'Lato', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn-desatar:hover {
-      background: var(--acento);
-      box-shadow: 0 0 20px rgba(230, 0, 126, 0.55);
-    }
-
-    /* =========================================================
-       4. BIOMBO PLEGABLE EN 3D (DESPLIEGUE AL SCROLL + VOLTEO)
+       3. BIOMBO PLEGABLE EN 3D
        ========================================================= */
     .biombo-codice {
       max-width: 1120px;
@@ -225,11 +141,12 @@
       perspective: 1600px;
     }
 
+    /* Banda instructiva resaltada */
     .banda-lectura {
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin: 0 0 1.8rem;
+      margin: 0 0 2rem;
     }
 
     .banda-lectura::before,
@@ -237,18 +154,20 @@
       content: "";
       flex: 1;
       height: 2px;
-      background: linear-gradient(90deg, rgba(230, 0, 126, 0.12), var(--acento), rgba(194, 122, 255, 0.65));
+      background: linear-gradient(90deg, rgba(230, 0, 126, 0.15), var(--acento), rgba(194, 122, 255, 0.75));
     }
 
     .banda-lectura span {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--texto-suave);
-      padding: 0.3rem 0.9rem;
-      border: 1px solid rgba(230, 0, 126, 0.55);
-      background: var(--superficie);
+      color: var(--texto);
+      padding: 0.48rem 1.15rem;
+      border: 1.5px solid var(--acento);
+      background: linear-gradient(180deg, rgba(230, 0, 126, 0.18) 0%, var(--superficie) 100%);
+      box-shadow: 0 0 20px rgba(230, 0, 126, 0.28);
+      text-align: center;
     }
 
     .grid-folios-cuadrados {
@@ -264,7 +183,6 @@
       transform-origin: top center;
       transform: rotateX(-58deg) translateY(24px);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-      cursor: pointer;
     }
 
     .folio-escena-3d.desplegado {
@@ -330,7 +248,11 @@
       pointer-events: auto;
     }
 
-    /* Cara Frontal */
+    /* Área clicable de la lámina para ampliar */
+    .folio-zona-ampliar {
+      cursor: zoom-in;
+    }
+
     .folio-cara-frente img.folio-lamina-img {
       position: absolute;
       inset: 0;
@@ -353,6 +275,7 @@
       align-items: center;
       padding: 0.85rem;
       background: linear-gradient(180deg, rgba(13, 15, 18, 0.88) 0%, rgba(13, 15, 18, 0) 100%);
+      pointer-events: none;
     }
 
     .folio-badge-num {
@@ -414,13 +337,13 @@
     .btn-folio-accion {
       flex: 1;
       background: rgba(13, 15, 18, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: var(--texto);
-      padding: 0.46rem 0.55rem;
+      padding: 0.48rem 0.65rem;
       font-family: 'Lato', sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -428,7 +351,7 @@
 
     .btn-folio-accion.primario {
       border-color: var(--acento);
-      background: rgba(230, 0, 126, 0.18);
+      background: rgba(230, 0, 126, 0.2);
     }
 
     .btn-folio-accion:hover {
@@ -561,8 +484,33 @@
       margin: 0;
     }
 
+    /* Botón inferior centrado para desplegar el resto del códice */
+    .desplegar-mas-wrapper {
+      margin-top: 2.4rem;
+      text-align: center;
+    }
+
+    .btn-desatar {
+      background: rgba(230, 0, 126, 0.18);
+      border: 1.5px solid var(--acento);
+      color: var(--texto);
+      padding: 0.78rem 1.85rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-desatar:hover {
+      background: var(--acento);
+      box-shadow: 0 0 22px rgba(230, 0, 126, 0.55);
+    }
+
     /* =========================================================
-       5. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
+       4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
        ========================================================= */
     .visor-manuscrito-overlay {
       display: none;
@@ -618,7 +566,7 @@
     }
 
     .manuscrito-lamina-grande {
-      width: min(440px, 100%);
+      width: min(500px, 100%);
       aspect-ratio: 1 / 1;
       margin: 0 auto 1.6rem;
       border: 1.5px solid var(--acento);
@@ -688,16 +636,18 @@
        AJUSTES RESPONSIVOS PARA CELULAR (PANTALLAS <= 860PX)
        ========================================================= */
     @media (max-width: 860px) {
-      .barra-amoxtli {
-        padding: 0.75rem 0.75rem 0.4rem;
+      header.barra-superior.barra-amoxtli {
+        padding: 0.75rem 0.75rem 0.4rem !important;
       }
 
       .cabecera-tlacuilolli {
         padding: 1rem 5% 0.6rem;
       }
 
-      .tapa-codice {
-        padding: 1.25rem;
+      .banda-lectura span {
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        padding: 0.42rem 0.75rem;
       }
 
       .grid-folios-cuadrados {
@@ -742,7 +692,7 @@
   <section class="cabecera-tlacuilolli">
     <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
-    <p>Códice de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Voltea cada folio para descubrir la deidad regente y su mensaje.</p>
+    <p>Códice de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Toca una lámina para ampliarla o invoca a la deidad regente en su reverso.</p>
   </section>
 
   <!-- 2. MEDIDOR CRONOLÓGICO DE AÑOS -->
@@ -753,32 +703,20 @@
     </div>
   </div>
 
-  <!-- 3. TAPA DEL CÓDICE (DESPLIEGA LOS SIGUIENTES 3 FOLIOS) -->
-  <div class="tapa-codice-wrapper">
-    <div class="tapa-codice" id="tapa-codice">
-      <div class="tapa-codice-info">
-        <div class="nudo-ritual"><span>&#9670;</span></div>
-        <div class="tapa-codice-texto">
-          <h2>Biombo en Blanco · Convocatoria Abierta (PNG 1:1)</h2>
-          <p>Espacio abierto para artistas, performers y escritores invitados. Cada nueva publicación aparece automáticamente al inicio del códice.</p>
-        </div>
-      </div>
-      <div>
-        <button type="button" class="btn-desatar" id="btn-desatar">Desatar el Códice &darr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. BIOMBO PLEGABLE EN 3D -->
+  <!-- 3. BIOMBO PLEGABLE EN 3D (PRIMERO LOS MÁS RECIENTES + BOTÓN DESPLEGAR CÓDICE) -->
   <main class="biombo-codice" id="biombo-codice">
     <div class="banda-lectura">
-      <span>Despliegue de Folios · Toca para Voltear la Lámina</span>
+      <span>Toca la lámina para ampliar y leer · Pulsa «Invocar deidad» para girar</span>
     </div>
 
     <section class="grid-folios-cuadrados" id="grid-folios"></section>
+
+    <div class="desplegar-mas-wrapper">
+      <button type="button" class="btn-desatar" id="btn-desatar">Desplegar Códice &darr;</button>
+    </div>
   </main>
 
-  <!-- 5. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
+  <!-- 4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
   <div class="visor-manuscrito-overlay" id="visor-manuscrito" role="dialog" aria-modal="true" aria-labelledby="manuscrito-titulo">
     <article class="pergamino-obsidiana">
       <button type="button" class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
@@ -805,9 +743,8 @@
     const foliosAmoxtli = [
       /*
       {
-        ordenFecha: "2026-12-01", // Formato AAAA-MM-DD (el más reciente aparece primero)
-        anio: "2026",             // Año para el medidor cronológico ("2024", "2025", "2026", etc.)
-        eje: "manifiesto",
+        ordenFecha: "2026-12-01", // Formato AAAA-MM-DD (la más reciente siempre sale primero)
+        anio: "2026",             // Año para el filtro cronológico ("2024", "2025", "2026", etc.)
         ejeEtiqueta: "Manifiesto",
         imagenPng: "img/tu-lamina-cuadrada.png",
         titulo: "Título de la publicación",
@@ -815,7 +752,7 @@
         fechaTexto: "Diciembre de 2026",
         deidadNombre: "Tezcatlipoca",
         deidadAdvocacion: "Espejo Humeante · Memoria y Nocturnidad",
-        deidadImagenPng: "",
+        deidadImagenPng: "", // Opcional: ruta a PNG de la deidad
         deidadGlifo: "鏡",
         deidadMensaje: "“En el humo de la obsidiana no se busca el rostro propio, sino aquello que la sombra aún no se atreve a nombrar.”",
         textoHtml: `
@@ -827,7 +764,7 @@
       */
     ];
 
-    // Deidades mexicas para los 6 folios de reserva (3 visibles + 3 al desatar el códice)
+    // Deidades mexicas para los 6 folios de reserva (3 iniciales + 3 al desplegar el códice)
     const deidadesReserva = [
       {
         nombre: "Tezcatlipoca",
@@ -914,7 +851,7 @@
       });
     }
 
-    // 3. Renderizar las láminas en 3D (3 iniciales + 3 extra al desatar el códice)
+    // 3. Renderizar las láminas en 3D
     function renderizarBiombo() {
       gridFolios.innerHTML = '';
       const totalPublicados = foliosOrdenados.length;
@@ -934,7 +871,8 @@
 
         escena.innerHTML = `
           <div class="folio-tarjeta-3d">
-            <div class="folio-cara folio-cara-frente">
+            <!-- ANVERSO: TOCAR LA LÁMINA LA AGRANDA / BOTÓN INFERIOR INVOCA DEIDAD -->
+            <div class="folio-cara folio-cara-frente folio-zona-ampliar">
               <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
               <div class="folio-cuadro-superior">
                 <span class="folio-badge-num">Folio ${numeroFolio} · ${item.anio}</span>
@@ -944,12 +882,12 @@
                 <h3 class="folio-cuadro-titulo">${item.titulo}</h3>
                 <div class="folio-cuadro-autor">${item.autor}</div>
                 <div class="folio-acciones">
-                  <button type="button" class="btn-folio-accion primario btn-abrir-texto">Leer folio</button>
-                  <button type="button" class="btn-folio-accion btn-voltear">Voltear &orarr;</button>
+                  <button type="button" class="btn-folio-accion primario btn-voltear">Invocar deidad &orarr;</button>
                 </div>
               </div>
             </div>
 
+            <!-- REVERSO: DEIDAD MEXICA + BOTÓN PARA VOLVER AL FRENTE -->
             <div class="folio-cara folio-cara-reverso">
               <div class="reverso-sello-deidad">Deidad Regente · Folio ${numeroFolio}</div>
               <div>
@@ -959,30 +897,30 @@
               </div>
               <p class="reverso-mensaje">${item.deidadMensaje}</p>
               <div class="folio-acciones" style="margin-top:0.65rem;">
-                <button type="button" class="btn-folio-accion primario btn-abrir-texto">Abrir manuscrito</button>
-                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver al frente</button>
+                <button type="button" class="btn-folio-accion primario btn-voltear">&olarr; Volver al frente</button>
               </div>
             </div>
           </div>
         `;
 
-        // Permite voltear al tocar la tarjeta o los botones de volteo
-        escena.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-abrir-texto')) return;
-          escena.classList.toggle('volteado');
+        // Tocar la lámina frontal (fuera del botón de voltear) la agranda en el modal
+        escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
+          if (e.target.closest('.btn-voltear')) return;
+          abrirManuscrito(item, numeroFolio);
         });
 
-        escena.querySelectorAll('.btn-abrir-texto').forEach(b => {
-          b.addEventListener('click', (e) => {
+        // Tocar los botones de volteo gira la tarjeta ida y vuelta
+        escena.querySelectorAll('.btn-voltear').forEach(btn => {
+          btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            abrirManuscrito(item, numeroFolio);
+            escena.classList.toggle('volteado');
           });
         });
 
         gridFolios.appendChild(escena);
       });
 
-      // Completa siempre hasta 6 folios (3 visibles al inicio + 3 extra al desatar el códice)
+      // Completa siempre hasta 6 folios (3 iniciales + 3 al desplegar el códice)
       const totalObjetivo = Math.max(6, Math.ceil(totalPublicados / 3) * 3);
       const faltantes = Math.max(0, totalObjetivo - totalPublicados);
       const romanos = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
@@ -1032,9 +970,11 @@
           </div>
         `;
 
-        // Volteo bidireccional al tocar cualquier parte del folio o su botón
-        escena.addEventListener('click', () => {
-          escena.classList.toggle('volteado');
+        escena.querySelectorAll('.btn-voltear').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            escena.classList.toggle('volteado');
+          });
         });
 
         gridFolios.appendChild(escena);
@@ -1060,7 +1000,7 @@
       laminas.forEach(lamina => observer.observe(lamina));
     }
 
-    // Botón "Desatar el Códice": despliega los 3 folios siguientes (IV, V, VI) o los pliega
+    // Botón "Desplegar Códice": revela los demás folios de la cuadrícula
     btnDesatar.addEventListener('click', () => {
       codiceDesatado = !codiceDesatado;
       const foliosExtra = document.querySelectorAll('.folio-extra');
@@ -1070,14 +1010,14 @@
           lamina.classList.remove('oculto');
           setTimeout(() => lamina.classList.add('desplegado'), 80 + idx * 130);
         });
-        btnDesatar.innerHTML = 'Plegar Folios Extra &uarr;';
-        document.getElementById('biombo-codice').scrollIntoView({ behavior: 'smooth' });
+        btnDesatar.innerHTML = 'Plegar Códice &uarr;';
       } else {
         foliosExtra.forEach(lamina => {
           lamina.classList.remove('desplegado', 'volteado');
           lamina.classList.add('oculto');
         });
-        btnDesatar.innerHTML = 'Desatar el Códice &darr;';
+        btnDesatar.innerHTML = 'Desplegar Códice &darr;';
+        document.getElementById('biombo-codice').scrollIntoView({ behavior: 'smooth' });
       }
     });
 
@@ -1099,7 +1039,7 @@
       });
     }
 
-    // 6. Visor de Manuscrito
+    // 6. Visor de Manuscrito ampliado
     function abrirManuscrito(item, numeroFolio) {
       manuscritoContenido.innerHTML = `
         <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
