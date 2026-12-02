@@ -795,9 +795,6 @@
 
   <!-- 1. CABECERA CEREMONIAL (TLACUILOLLI) -->
   <section class="cabecera-tlacuilolli">
-    <div class="emblema-codice">
-      <img src="img/logo.png" alt="Emblema Zorros y Nahuales">
-    </div>
     <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
     <p>Biombo editorial de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Voltea cada folio para descubrir la deidad regente y su mensaje.</p>
@@ -810,21 +807,6 @@
       <!-- Los botones de años se generan automáticamente aquí -->
     </div>
 
-    <div class="cartuchos-rumbos">
-      <button class="btn-cartucho activo" data-eje="todos">
-        <span class="glifo-num">IV</span> Todos los Folios
-      </button>
-      <button class="btn-cartucho" data-eje="manifiesto">
-        <span class="glifo-num">I</span> Manifiestos
-      </button>
-      <button class="btn-cartucho" data-eje="grafica">
-        <span class="glifo-num">II</span> Obra Gráfica
-      </button>
-      <button class="btn-cartucho" data-eje="pensamiento">
-        <span class="glifo-num">III</span> Pensamiento
-      </button>
-    </div>
-  </div>
 
   <!-- 3. TAPA DEL CÓDICE (ATADURA CEREMONIAL) -->
   <div class="tapa-codice-wrapper">
@@ -1127,12 +1109,11 @@
     function aplicarFiltros() {
       document.querySelectorAll('.folio-escena-3d').forEach(card => {
         if (card.classList.contains('es-placeholder')) {
-          card.classList.toggle('oculto', filtroAnioActivo !== 'todos' || filtroEjeActivo !== 'todos');
+          card.classList.toggle('oculto', filtroAnioActivo !== 'todos');
           return;
         }
         const coincideAnio = (filtroAnioActivo === 'todos' || card.dataset.anio === filtroAnioActivo);
-        const coincideEje = (filtroEjeActivo === 'todos' || card.dataset.eje === filtroEjeActivo);
-        card.classList.toggle('oculto', !(coincideAnio && coincideEje));
+        card.classList.toggle('oculto', !coincideAnio);
       });
     }
 
