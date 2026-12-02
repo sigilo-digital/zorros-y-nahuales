@@ -168,6 +168,10 @@
       text-align: center;
     }
 
+    .banda-lectura .instruccion-movil {
+      display: none;
+    }
+
     .grid-folios-cuadrados {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -813,10 +817,19 @@
         padding: 1rem 5% 0.6rem;
       }
 
-      .banda-lectura span {
-        font-size: 0.64rem;
-        letter-spacing: 0.12em;
-        padding: 0.42rem 0.75rem;
+      .banda-lectura .instruccion-escritorio {
+        display: none;
+      }
+
+      .banda-lectura .instruccion-movil {
+        display: inline;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        padding: 0.42rem 0.85rem;
+      }
+
+      .folio-cara-frente {
+        cursor: default;
       }
 
       .grid-folios-cuadrados {
@@ -866,7 +879,7 @@
   <section class="cabecera-tlacuilolli">
     <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
-    <p>Códice de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Toca una lámina para ampliarla o invoca a la deidad regente en su reverso.</p>
+    <p>Códice de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Invoca a la deidad regente en el reverso de cada folio.</p>
   </section>
 
   <!-- 2. MEDIDOR CRONOLÓGICO DE AÑOS -->
@@ -880,7 +893,8 @@
   <!-- 3. BIOMBO PLEGABLE EN 3D -->
   <main class="biombo-codice" id="biombo-codice">
     <div class="banda-lectura">
-      <span>Toca la lámina para ampliar y leer · Pulsa «Invocar deidad» para girar</span>
+      <span class="instruccion-escritorio">Toca la lámina para ampliar y leer · Pulsa «Invocar deidad» para girar</span>
+      <span class="instruccion-movil">Pulsa «Invocar deidad» para girar</span>
     </div>
 
     <section class="grid-folios-cuadrados" id="grid-folios"></section>
@@ -1004,6 +1018,11 @@
     let filtroAnioActivo = 'todos';
     let codiceDesatado = false;
 
+    // Detecta si es pantalla móvil (<= 860px) para desactivar la ampliación al tocar
+    function esVistaMovil() {
+      return window.matchMedia('(max-width: 860px)').matches;
+    }
+
     // 1. Ordenar automáticamente: lo más reciente primero
     const foliosOrdenados = [...foliosAmoxtli].sort((a, b) => {
       return new Date(b.ordenFecha) - new Date(a.ordenFecha);
@@ -1105,7 +1124,7 @@
         `;
 
         escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
-          if (e.target.closest('.btn-voltear')) return;
+          if (e.target.closest('.btn-voltear') || esVistaMovil()) return;
           abrirManuscrito(item, numeroFolio);
         });
 
@@ -1170,7 +1189,7 @@
         `;
 
         escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
-          if (e.target.closest('.btn-voltear')) return;
+          if (e.target.closest('.btn-voltear') || esVistaMovil()) return;
           abrirReservaAmpliada(numRoman, deidad);
         });
 
