@@ -8,22 +8,44 @@
   <link rel="stylesheet" href="css/estilos.css">
   <style>
     /* =========================================================
-       AMOXTLI · ARQUITECTURA DE BIOMBO Y CÓDICE MEXICA
+       LIMPIEZA DE HERENCIAS DE estilos.css (CERO MARCOS FANTASMA)
        ========================================================= */
+    .barra-amoxtli,
+    .cabecera-tlacuilolli,
+    .tapa-codice-wrapper,
+    .biombo-codice,
+    .grid-folios-cuadrados,
+    .folio-escena-3d,
+    .folio-cara,
+    .lamina-portada,
+    .lamina-portada-cara {
+      box-sizing: border-box;
+    }
+
+    .cabecera-tlacuilolli,
+    .tapa-codice-wrapper,
+    .biombo-codice,
+    .grid-folios-cuadrados {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
     .barra-amoxtli {
       position: relative;
       padding: 1.2rem 1.5rem 0.6rem;
-      background: transparent;
+      background: transparent !important;
       pointer-events: auto;
     }
 
-    /* 1. CABECERA CEREMONIAL (TLACUILOLLI) */
+    /* =========================================================
+       1. CABECERA CEREMONIAL (TLACUILOLLI)
+       ========================================================= */
     .cabecera-tlacuilolli {
       max-width: 980px;
       margin: 0 auto;
-      padding: 1.4rem 5% 1.2rem;
+      padding: 1.2rem 5% 0.8rem;
       text-align: center;
-      border: none !important;
     }
 
     .emblema-codice {
@@ -32,11 +54,9 @@
       margin: 0 auto 0.85rem;
       padding: 4px;
       border: 1.5px solid var(--acento);
-      outline: 1px solid rgba(194, 122, 255, 0.45);
-      outline-offset: 3px;
       border-radius: 50%;
       background-color: var(--fondo);
-      box-shadow: 0 0 24px rgba(230, 0, 126, 0.35);
+      box-shadow: 0 0 0 3px var(--fondo), 0 0 0 4px rgba(194, 122, 255, 0.45), 0 0 24px rgba(230, 0, 126, 0.35);
     }
 
     .emblema-codice img {
@@ -75,32 +95,84 @@
       color: var(--texto-suave);
     }
 
-    /* CARTUCHOS CALENDÁRICOS (EJES DE LECTURA) */
+    /* =========================================================
+       2. MEDIDOR CRONOLÓGICO DE AÑOS Y CARTUCHOS TEMÁTICOS
+       ========================================================= */
+    .controles-codice {
+      max-width: 980px;
+      margin: 1.6rem auto 2rem;
+      padding: 0 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    /* Medidor de fechas / años */
+    .medidor-fechas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.5rem 0.9rem;
+      background-color: var(--superficie);
+      border: 1px solid rgba(194, 122, 255, 0.35);
+    }
+
+    .medidor-etiqueta {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c27aff;
+      margin-right: 0.35rem;
+    }
+
+    .btn-anio {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--texto-suave);
+      padding: 0.32rem 0.78rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-anio:hover,
+    .btn-anio.activo {
+      background: var(--acento);
+      border-color: var(--acento);
+      color: var(--texto);
+      box-shadow: 0 0 14px rgba(230, 0, 126, 0.4);
+    }
+
+    /* Cartuchos de Eje Temático */
     .cartuchos-rumbos {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.85rem;
-      margin: 1.9rem auto 2.4rem;
+      gap: 0.75rem;
     }
 
     .btn-cartucho {
-      position: relative;
       background-color: var(--superficie);
       color: var(--texto-suave);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      outline: 1px solid rgba(230, 0, 126, 0.35);
-      outline-offset: -4px;
-      padding: 0.6rem 1.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.52rem 1.05rem;
       font-family: 'Lato', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       transition: all 0.25s ease;
     }
 
@@ -108,10 +180,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border: 1px solid currentColor;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       line-height: 1;
     }
 
@@ -119,190 +191,110 @@
     .btn-cartucho.activo {
       background-color: rgba(230, 0, 126, 0.16);
       border-color: var(--acento);
-      outline-color: #c27aff;
       color: var(--texto);
-      box-shadow: 0 0 18px rgba(230, 0, 126, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(194, 122, 255, 0.45), 0 0 16px rgba(230, 0, 126, 0.3);
     }
 
     /* =========================================================
-       2. BIOMBO PRINCIPAL · LÁMINAS Y COMPARTIMENTOS DE CÓDICE
+       3. TAPA DEL CÓDICE (SE DESATA AL HACER CLIC O SCROLL)
        ========================================================= */
-    .biombo-codice {
+    .tapa-codice-wrapper {
       max-width: 1120px;
-      margin: 0 auto 5rem;
+      margin: 0 auto 2rem;
       padding: 0 5%;
-      border: none !important;
     }
 
-    /* LÁMINA I · PORTADA DEL CÓDICE (COMPARTIMENTO DOBLE) */
-    .lamina-portada {
-      display: grid;
-      grid-template-columns: 360px 1fr;
+    .tapa-codice {
       background-color: var(--superficie);
       background-image: var(--textura-obsidiana);
       border: 2px solid var(--acento);
-      outline: 1px solid rgba(194, 122, 255, 0.45);
-      outline-offset: 4px;
-      margin-bottom: 2.8rem;
-      position: relative;
-    }
-
-    /* Marco cuadrado 1:1 de la portada */
-    .portada-cuadro-png {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      background:
-        radial-gradient(circle at center, rgba(230, 0, 126, 0.14) 0%, rgba(13, 15, 18, 0.96) 78%);
-      border-right: 2px solid var(--acento);
+      box-shadow: inset 0 0 0 5px var(--superficie), inset 0 0 0 6px rgba(194, 122, 255, 0.45), 0 20px 50px rgba(0, 0, 0, 0.85);
+      padding: 1.6rem 2rem;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 1.2rem;
+      transition: all 0.5s ease;
     }
 
-    .portada-cuadro-png img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Marco interior geométrico cuando aún no hay imagen de portada */
-    .marco-ritual-vacio {
-      width: 100%;
-      height: 100%;
-      border: 1px dashed rgba(230, 0, 126, 0.55);
-      outline: 1px solid rgba(194, 122, 255, 0.25);
-      outline-offset: -8px;
+    .tapa-codice-info {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
+      gap: 1.1rem;
     }
 
-    .marco-ritual-vacio .simbolo-central {
-      width: 54px;
-      height: 54px;
+    .nudo-ritual {
+      width: 44px;
+      height: 44px;
       border: 1.5px solid var(--acento);
       transform: rotate(45deg);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.2rem;
+      flex-shrink: 0;
+      background: rgba(230, 0, 126, 0.12);
     }
 
-    .marco-ritual-vacio .simbolo-central span {
+    .nudo-ritual span {
       transform: rotate(-45deg);
       font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.25rem;
-      color: var(--texto);
-      letter-spacing: 0.06em;
-    }
-
-    .marco-ritual-vacio .formato-etiqueta {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #c27aff;
-    }
-
-    .portada-cartucho-texto {
-      padding: 2rem 2.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .sello-folio {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--acento);
-      margin-bottom: 0.85rem;
-    }
-
-    .sello-folio .numeral-codice {
-      padding: 2px 8px;
-      border: 1px solid var(--acento);
-      background: rgba(230, 0, 126, 0.12);
+      font-size: 1.15rem;
       color: var(--texto);
     }
 
-    .portada-cartucho-texto h2 {
+    .tapa-codice-texto h2 {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      font-size: 1.45rem;
       font-weight: 400;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      line-height: 1.08;
       color: var(--texto);
-      margin-bottom: 0.85rem;
+      margin: 0 0 0.2rem;
     }
 
-    .portada-cartucho-texto p {
-      font-size: 0.95rem;
+    .tapa-codice-texto p {
+      font-size: 0.85rem;
       font-weight: 300;
-      line-height: 1.68;
       color: var(--texto-suave);
-      margin-bottom: 1.4rem;
+      margin: 0;
     }
 
-    .portada-pie {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .portada-nota-tecnica {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #c27aff;
-    }
-
-    .btn-enviar-codice {
-      display: inline-block;
-      padding: 0.55rem 1.05rem;
-      border: 1px solid var(--acento);
-      background: rgba(230, 0, 126, 0.14);
+    .btn-desatar {
+      background: rgba(230, 0, 126, 0.18);
+      border: 1.5px solid var(--acento);
       color: var(--texto);
-      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      font-family: 'Lato', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
+      cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .btn-enviar-codice:hover {
+    .btn-desatar:hover {
       background: var(--acento);
+      box-shadow: 0 0 20px rgba(230, 0, 126, 0.55);
     }
 
     /* =========================================================
-       BANDA DE FLUJO BUSTRÓFEDON (SEPARADOR ROJO/MAGENTA DE CÓDICE)
+       4. BIOMBO PLEGABLE EN 3D (DESPLIEGUE AL SCROLL + VOLTEO)
        ========================================================= */
+    .biombo-codice {
+      max-width: 1120px;
+      margin: 0 auto 5rem;
+      padding: 0 5%;
+      perspective: 1600px;
+    }
+
+    /* Banda roja/magenta bustrófedon */
     .banda-lectura {
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin: 2.2rem 0 1.8rem;
+      margin: 0 0 1.8rem;
     }
 
     .banda-lectura::before,
@@ -310,57 +302,80 @@
       content: "";
       flex: 1;
       height: 2px;
-      background: linear-gradient(90deg, rgba(230, 0, 126, 0.15), var(--acento), rgba(194, 122, 255, 0.6));
+      background: linear-gradient(90deg, rgba(230, 0, 126, 0.12), var(--acento), rgba(194, 122, 255, 0.65));
     }
 
     .banda-lectura span {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--texto-suave);
-      padding: 0.3rem 0.85rem;
+      padding: 0.3rem 0.9rem;
       border: 1px solid rgba(230, 0, 126, 0.55);
       background: var(--superficie);
     }
 
-    /* =========================================================
-       3. RETÍCULA DE FOLIOS CUADRADOS (1:1) ESTILO CÓDICE
-       ========================================================= */
     .grid-folios-cuadrados {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.65rem;
+      gap: 1.75rem;
     }
 
-    /* Celda de Folio Publicado (Cuadrado 1:1) */
-    .folio-cuadro {
-      position: relative;
+    /* Escena 3D de cada lámina cuadrada (1:1) */
+    .folio-escena-3d {
       aspect-ratio: 1 / 1;
-      background-color: var(--superficie);
-      background-image: var(--textura-obsidiana);
-      border: 1.5px solid var(--acento);
-      outline: 1px solid rgba(194, 122, 255, 0.35);
-      outline-offset: 3px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      perspective: 1400px;
+      /* Estado inicial plegado como biombo antes de entrar al viewport */
+      opacity: 0;
+      transform-origin: top center;
+      transform: rotateX(-58deg) translateY(24px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
     }
 
-    .folio-cuadro:hover {
-      transform: translateY(-4px);
-      border-color: #ff2a9d;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 22px rgba(230, 0, 126, 0.35);
+    .folio-escena-3d.desplegado {
+      opacity: 1;
+      transform: rotateX(0deg) translateY(0);
     }
 
-    .folio-cuadro.oculto {
+    .folio-escena-3d.oculto {
       display: none;
     }
 
-    .folio-cuadro img.folio-lamina-img {
+    /* Contenedor interno que gira 180 grados en Y */
+    .folio-tarjeta-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.34, 1.36, 0.64, 1);
+    }
+
+    .folio-escena-3d.volteado .folio-tarjeta-3d {
+      transform: rotateY(180deg);
+    }
+
+    /* Caras frontal y trasera (Deidad Mexica) */
+    .folio-cara {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--superficie);
+      background-image: var(--textura-obsidiana);
+      border: 1.5px solid var(--acento);
+      /* Doble marco interior limpio sin outline exterior desfasado */
+      box-shadow: inset 0 0 0 4px rgba(13, 15, 18, 0.85), inset 0 0 0 5px rgba(194, 122, 255, 0.35), 0 14px 34px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Cara Frontal */
+    .folio-cara-frente img.folio-lamina-img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -370,8 +385,8 @@
       transition: transform 0.45s ease;
     }
 
-    .folio-cuadro:hover img.folio-lamina-img {
-      transform: scale(1.04);
+    .folio-escena-3d:hover .folio-cara-frente img.folio-lamina-img {
+      transform: scale(1.03);
     }
 
     .folio-cuadro-superior {
@@ -379,16 +394,16 @@
       z-index: 2;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       padding: 0.85rem;
-      background: linear-gradient(180deg, rgba(13, 15, 18, 0.86) 0%, rgba(13, 15, 18, 0) 100%);
+      background: linear-gradient(180deg, rgba(13, 15, 18, 0.88) 0%, rgba(13, 15, 18, 0) 100%);
     }
 
     .folio-badge-num {
       background: rgba(13, 15, 18, 0.92);
       border: 1px solid var(--acento);
       color: var(--texto);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -399,7 +414,7 @@
       background: rgba(13, 15, 18, 0.92);
       border: 1px solid #c27aff;
       color: #c27aff;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -410,12 +425,12 @@
       position: relative;
       z-index: 2;
       padding: 1.5rem 0.95rem 0.9rem;
-      background: linear-gradient(0deg, rgba(13, 15, 18, 0.96) 58%, rgba(13, 15, 18, 0) 100%);
+      background: linear-gradient(0deg, rgba(13, 15, 18, 0.97) 64%, rgba(13, 15, 18, 0) 100%);
     }
 
     .folio-cuadro-titulo {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 400;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -425,89 +440,179 @@
     }
 
     .folio-cuadro-autor {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--acento);
+      margin-bottom: 0.65rem;
     }
 
-    /* Celdas de Reserva / Espacio Vacío en Espera de PNGs */
-    .folio-reserva {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background-color: rgba(22, 24, 29, 0.72);
-      background-image: var(--textura-obsidiana);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      outline: 1px dashed rgba(230, 0, 126, 0.35);
-      outline-offset: -8px;
-      padding: 1.35rem;
+    .folio-acciones {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .btn-folio-accion {
+      flex: 1;
+      background: rgba(13, 15, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--texto);
+      padding: 0.42rem 0.55rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-folio-accion.primario {
+      border-color: var(--acento);
+      background: rgba(230, 0, 126, 0.18);
+    }
+
+    .btn-folio-accion:hover {
+      background: var(--acento);
+      border-color: var(--acento);
+    }
+
+    /* Cara Trasera (Reverso con Deidad Mexica y Mensaje) */
+    .folio-cara-reverso {
+      transform: rotateY(180deg);
+      padding: 1.25rem 1.2rem;
       text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(230, 0, 126, 0.18) 0%, rgba(13, 15, 18, 0.98) 75%);
     }
 
-    .folio-reserva-top {
+    .reverso-sello-deidad {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c27aff;
+    }
+
+    .reverso-deidad-marco {
+      width: 96px;
+      height: 96px;
+      margin: 0.45rem auto;
+      border: 1.5px solid var(--acento);
+      padding: 4px;
+      background: var(--fondo);
+      box-shadow: 0 0 20px rgba(230, 0, 126, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .reverso-deidad-marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reverso-deidad-glifo {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 2rem;
+      color: var(--acento);
+      letter-spacing: 0.05em;
+    }
+
+    .reverso-deidad-nombre {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--texto);
+      margin: 0.15rem 0 0.1rem;
+    }
+
+    .reverso-deidad-advocacion {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 0.55rem;
+    }
+
+    .reverso-mensaje {
+      font-size: 0.82rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.52;
+      color: var(--texto);
+      padding: 0.55rem 0.65rem;
+      border-top: 1px solid rgba(230, 0, 126, 0.4);
+      border-bottom: 1px solid rgba(230, 0, 126, 0.4);
+      margin: auto 0;
+    }
+
+    /* Estilo especial para láminas en espera (anverso) */
+    .folio-cara-frente.es-reserva {
+      padding: 1.25rem;
+      text-align: center;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .reserva-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--texto-suave);
     }
 
-    .folio-reserva-centro {
+    .reserva-centro {
       margin: auto 0;
     }
 
-    .folio-reserva-glifo {
-      width: 38px;
-      height: 38px;
+    .reserva-rombo {
+      width: 40px;
+      height: 40px;
       margin: 0 auto 0.75rem;
-      border: 1px solid rgba(194, 122, 255, 0.55);
+      border: 1px solid rgba(194, 122, 255, 0.6);
       transform: rotate(45deg);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .folio-reserva-glifo span {
+    .reserva-rombo span {
       transform: rotate(-45deg);
       font-family: 'Londrina Solid', sans-serif;
       font-size: 0.95rem;
       color: #c27aff;
     }
 
-    .folio-reserva-centro h3 {
+    .reserva-centro h3 {
       font-family: 'Londrina Solid', sans-serif;
       font-size: 1.25rem;
       font-weight: 400;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--texto);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
-    .folio-reserva-centro p {
-      font-size: 0.8rem;
+    .reserva-centro p {
+      font-size: 0.78rem;
       font-weight: 300;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--texto-suave);
-    }
-
-    .folio-reserva-pie {
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(230, 0, 126, 0.85);
+      margin: 0;
     }
 
     /* =========================================================
-       4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
+       5. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
        ========================================================= */
     .visor-manuscrito-overlay {
       display: none;
@@ -526,30 +631,27 @@
       align-items: flex-start;
     }
 
-    /* Pergamino con doble marco geométrico de códice */
     .pergamino-obsidiana {
       width: min(820px, 100%);
       background-color: var(--superficie);
       background-image: var(--textura-obsidiana);
       border: 2px solid var(--acento);
-      outline: 1px solid #c27aff;
-      outline-offset: 5px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.98);
+      box-shadow: inset 0 0 0 5px var(--superficie), inset 0 0 0 6px #c27aff, 0 30px 80px rgba(0, 0, 0, 0.98);
       padding: 2.4rem 2.6rem 2.6rem;
       position: relative;
       margin: auto 0;
-      animation: desplegarBiombo 0.28s ease-out;
+      animation: desplegarBiomboModal 0.28s ease-out;
     }
 
-    @keyframes desplegarBiombo {
+    @keyframes desplegarBiomboModal {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     .btn-cerrar-manuscrito {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: 1.1rem;
+      right: 1.1rem;
       background: rgba(13, 15, 18, 0.9);
       border: 1px solid var(--acento);
       color: var(--texto);
@@ -566,12 +668,10 @@
     }
 
     .manuscrito-lamina-grande {
-      width: min(460px, 100%);
+      width: min(440px, 100%);
       aspect-ratio: 1 / 1;
       margin: 0 auto 1.6rem;
       border: 1.5px solid var(--acento);
-      outline: 1px solid rgba(194, 122, 255, 0.45);
-      outline-offset: 3px;
       overflow: hidden;
       background: var(--fondo);
     }
@@ -613,7 +713,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Capitular decorada estilo códice en el primer párrafo */
     .manuscrito-cuerpo p:first-of-type::first-letter {
       float: left;
       font-family: 'Londrina Solid', sans-serif;
@@ -626,13 +725,10 @@
       border: 1.5px solid var(--acento);
     }
 
-    /* Cita en cartucho ritual */
     .manuscrito-cuerpo blockquote {
       margin: 1.6rem 0;
       padding: 1rem 1.3rem;
       border: 1px solid var(--acento);
-      outline: 1px solid rgba(194, 122, 255, 0.4);
-      outline-offset: -4px;
       background: rgba(230, 0, 126, 0.07);
       font-style: italic;
       color: var(--texto);
@@ -650,37 +746,22 @@
         padding: 0.8rem 5% 0.6rem;
       }
 
-      .cartuchos-rumbos {
-        gap: 0.5rem;
-        margin: 1.3rem auto 1.8rem;
-      }
-
       .btn-cartucho {
         padding: 0.45rem 0.75rem;
         font-size: 0.66rem;
       }
 
-      .lamina-portada {
-        grid-template-columns: 1fr;
-      }
-
-      .portada-cuadro-png {
-        border-right: none;
-        border-bottom: 2px solid var(--acento);
-      }
-
-      .portada-cartucho-texto {
-        padding: 1.4rem 1.25rem;
+      .tapa-codice {
+        padding: 1.25rem;
       }
 
       .grid-folios-cuadrados {
         grid-template-columns: 1fr;
-        gap: 1.35rem;
+        gap: 1.45rem;
       }
 
       .pergamino-obsidiana {
         padding: 2.2rem 1.2rem 1.8rem;
-        outline-offset: 2px;
       }
     }
   </style>
@@ -719,9 +800,16 @@
     </div>
     <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
-    <p>Biombo editorial de Zorros y Nahuales. Un espacio dedicado exclusivamente a manifiestos artísticos, obra gráfica en formato cuadrado, ensayos y escritura crítica de creadores invitados.</p>
+    <p>Biombo editorial de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Voltea cada folio para descubrir la deidad regente y su mensaje.</p>
+  </section>
 
-    <!-- CARTUCHOS CALENDÁRICOS DE LECTURA -->
+  <!-- 2. MEDIDOR CRONOLÓGICO DE AÑOS Y CARTUCHOS TEMÁTICOS -->
+  <div class="controles-codice">
+    <div class="medidor-fechas" id="medidor-fechas">
+      <span class="medidor-etiqueta">Cuenta de los Años:</span>
+      <!-- Los botones de años se generan automáticamente aquí -->
+    </div>
+
     <div class="cartuchos-rumbos">
       <button class="btn-cartucho activo" data-eje="todos">
         <span class="glifo-num">IV</span> Todos los Folios
@@ -736,50 +824,35 @@
         <span class="glifo-num">III</span> Pensamiento
       </button>
     </div>
-  </section>
+  </div>
 
-  <!-- 2. BIOMBO DEL CÓDICE -->
-  <main class="biombo-codice">
-
-    <!-- LÁMINA I · PORTADA DEL CÓDICE -->
-    <article class="lamina-portada">
-      <div class="portada-cuadro-png">
-        <!-- Cuando tengas una imagen PNG cuadrada de portada (1:1), descomenta la línea de abajo y pon su ruta: -->
-        <!-- <img src="img/portada-amoxtli.png" alt="Portada Amoxtli · Códice 01"> -->
-        <div class="marco-ritual-vacio">
-          <div class="simbolo-central"><span>I</span></div>
-          <span class="formato-etiqueta">Lámina Cuadrada · 1:1 PNG</span>
+  <!-- 3. TAPA DEL CÓDICE (ATADURA CEREMONIAL) -->
+  <div class="tapa-codice-wrapper">
+    <div class="tapa-codice" id="tapa-codice">
+      <div class="tapa-codice-info">
+        <div class="nudo-ritual"><span>&#9670;</span></div>
+        <div class="tapa-codice-texto">
+          <h2>Biombo en Blanco · Convocatoria Abierta (PNG 1:1)</h2>
+          <p>Espacio abierto para artistas, performers y escritores invitados. Cada nueva publicación aparece automáticamente al inicio del códice.</p>
         </div>
       </div>
-
-      <div class="portada-cartucho-texto">
-        <div>
-          <div class="sello-folio">
-            <span class="numeral-codice">Folio I</span>
-            <span>Apertura de Códice · Convocatoria Abierta</span>
-          </div>
-          <h2>El biombo en blanco: palabra, trazo y manifiesto</h2>
-          <p>Amoxtli abre sus láminas a artistas, performers, escritores y creadores visuales que deseen publicar manifiestos, reflexiones o piezas gráficas en formato cuadrado dentro de este códice digital.</p>
-        </div>
-
-        <div class="portada-pie">
-          <span class="portada-nota-tecnica">Formato de entrega: PNG 1:1 + Texto</span>
-          <a href="index.html#contacto" class="btn-enviar-codice">Proponer publicación &rarr;</a>
-        </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button class="btn-desatar" id="btn-desatar">Desatar el Códice &darr;</button>
+        <a href="index.html#contacto" class="btn-desatar" style="text-decoration:none;">Proponer Lámina &rarr;</a>
       </div>
-    </article>
+    </div>
+  </div>
 
-    <!-- BANDA DE LECTURA BUSTRÓFEDON -->
+  <!-- 4. BIOMBO PLEGABLE EN 3D -->
+  <main class="biombo-codice" id="biombo-codice">
     <div class="banda-lectura">
-      <span>Despliegue de Láminas · Folios Cuadrados</span>
+      <span>Despliegue de Folios · Toca para Voltear la Lámina</span>
     </div>
 
-    <!-- 3. RETÍCULA DE FOLIOS CUADRADOS (1:1) -->
     <section class="grid-folios-cuadrados" id="grid-folios"></section>
-
   </main>
 
-  <!-- 4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
+  <!-- 5. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
   <div class="visor-manuscrito-overlay" id="visor-manuscrito" role="dialog" aria-modal="true" aria-labelledby="manuscrito-titulo">
     <article class="pergamino-obsidiana">
       <button class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
@@ -801,93 +874,285 @@
 
   <script>
     // =========================================================
-    // LÁMINAS PUBLICADAS EN AMOXTLI (FORMATO CUADRADO 1:1 PNG)
+    // LÁMINAS PUBLICADAS EN AMOXTLI (ORDEN AUTOMÁTICO: LO MÁS NUEVO AL INICIO)
     // =========================================================
-    // Cuando vayas a subir una publicación nueva:
-    // 1. Sube tu imagen cuadrada (ej. 1080x1080 px) a la carpeta img/
-    // 2. Copia el bloque de ejemplo comentado, pégalo dentro de [ ... ] y llena los datos.
+    // Para subir una publicación nueva:
+    // 1. Sube tu imagen cuadrada (1:1 PNG) a img/ (y opcionalmente el PNG de la deidad).
+    // 2. Copia el bloque comentado de ejemplo y pégalo dentro de foliosAmoxtli.
+    // 3. Gracias a "ordenFecha" (AAAA-MM-DD), SIEMPRE aparecerá al inicio de la página.
     const foliosAmoxtli = [
       /*
       {
-        folio: "Folio II",
-        eje: "manifiesto", // Opciones: "manifiesto", "grafica", "pensamiento"
+        ordenFecha: "2026-12-01", // Formato AAAA-MM-DD (el más reciente aparece primero)
+        anio: "2026",             // Año para el medidor cronológico ("2024", "2025", "2026", etc.)
+        eje: "manifiesto",        // Opciones: "manifiesto", "grafica", "pensamiento"
         ejeEtiqueta: "Manifiesto",
-        imagenPng: "img/nombre-de-tu-archivo.png",
-        titulo: "Título de la publicación o manifiesto",
-        autor: "Nombre del artista o colectivo (@instagram)",
-        fecha: "Mes y año",
+        imagenPng: "img/tu-lamina-cuadrada.png",
+        titulo: "Título de la publicación",
+        autor: "Nombre del artista (@instagram)",
+        fechaTexto: "Diciembre de 2026",
+        // Reverso de la lámina (Deidad Mexica + Mensaje)
+        deidadNombre: "Tezcatlipoca",
+        deidadAdvocacion: "Espejo Humeante · Memoria y Nocturnidad",
+        deidadImagenPng: "", // Opcional: ruta a PNG de la deidad (ej. "img/deidad-tezcatlipoca.png"). Si queda vacío muestra su glifo.
+        deidadGlifo: "鏡",
+        deidadMensaje: "“En el humo de la obsidiana no se busca el rostro propio, sino aquello que la sombra aún no se atreve a nombrar.”",
+        // Texto completo al abrir el manuscrito (opcional si solo es gráfica)
         textoHtml: `
-          <p>Primer párrafo del manifiesto o texto acompañante. La primera letra se decorará automáticamente como capitular de códice.</p>
+          <p>Primer párrafo del manifiesto o ensayo. La primera letra se decora automáticamente como capitular de códice.</p>
           <blockquote>“Cita destacada en cartucho ritual.”</blockquote>
-          <p>Segundo párrafo del texto. Si la publicación es únicamente gráfica, puedes dejar solo una breve ficha técnica de la obra.</p>
+          <p>Segundo párrafo del texto.</p>
         `
       },
       */
     ];
 
-    // Número de espacios en blanco que se muestran mientras aún no hay publicaciones
-    const espaciosEnEspera = 3;
+    // Deidades mexicas por defecto para el reverso de las láminas en espera
+    const deidadesReserva = [
+      {
+        nombre: "Tezcatlipoca",
+        advocacion: "Espejo Humeante · Rumbo del Norte",
+        glifo: "I",
+        mensaje: "“El biombo aguarda la primera huella: todo trazo comienza en la oscuridad de la obsidiana pulida.”"
+      },
+      {
+        nombre: "Quetzalcóatl",
+        advocacion: "Serpiente Emplumada · Aliento y Palabra",
+        glifo: "II",
+        mensaje: "“Donde el cuerpo se detiene a escuchar, la palabra encuentra su forma como pluma sobre el viento.”"
+      },
+      {
+        nombre: "Coatlicue",
+        advocacion: "Falda de Serpientes · Memoria de la Tierra",
+        glifo: "III",
+        mensaje: "“Toda raíz sostiene lo que aún no nace; este folio espera la voz de quienes habitarán el territorio.”"
+      }
+    ];
 
     const gridFolios = document.getElementById('grid-folios');
+    const medidorFechas = document.getElementById('medidor-fechas');
     const visorOverlay = document.getElementById('visor-manuscrito');
     const manuscritoContenido = document.getElementById('manuscrito-contenido');
     const btnCerrar = document.getElementById('btn-cerrar-manuscrito');
 
-    const numeralesRomanos = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+    let filtroAnioActivo = 'todos';
+    let filtroEjeActivo = 'todos';
 
-    function renderizarBiombo() {
-      gridFolios.innerHTML = '';
+    // 1. Ordenar automáticamente: lo más reciente primero
+    const foliosOrdenados = [...foliosAmoxtli].sort((a, b) => {
+      return new Date(b.ordenFecha) - new Date(a.ordenFecha);
+    });
 
-      // 1. Renderizar los folios reales que hayas agregado en foliosAmoxtli
-      foliosAmoxtli.forEach((item, index) => {
-        const tarjeta = document.createElement('article');
-        tarjeta.className = 'folio-cuadro';
-        tarjeta.dataset.eje = item.eje;
-        tarjeta.innerHTML = `
-          <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
-          <div class="folio-cuadro-superior">
-            <span class="folio-badge-num">${item.folio || 'Folio ' + numeralesRomanos[index]}</span>
-            <span class="folio-badge-eje">${item.ejeEtiqueta}</span>
-          </div>
-          <div class="folio-cuadro-inferior">
-            <h3 class="folio-cuadro-titulo">${item.titulo}</h3>
-            <div class="folio-cuadro-autor">${item.autor}</div>
-          </div>
-        `;
-        tarjeta.addEventListener('click', () => abrirManuscrito(item));
-        gridFolios.appendChild(tarjeta);
+    // 2. Construir el medidor de años dinámicamente
+    function construirMedidorAnios() {
+      // Mantiene siempre visibles 2024, 2025, 2026 + cualquier año nuevo que agregues
+      const aniosBase = ['2026', '2025', '2024'];
+      const aniosDetectados = foliosOrdenados.map(f => String(f.anio));
+      const todosLosAnios = Array.from(new Set([...aniosDetectados, ...aniosBase])).sort((a, b) => b - a);
+
+      const btnTodos = document.createElement('button');
+      btnTodos.className = 'btn-anio activo';
+      btnTodos.dataset.anio = 'todos';
+      btnTodos.textContent = 'Todos';
+      medidorFechas.appendChild(btnTodos);
+
+      todosLosAnios.forEach(anio => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-anio';
+        btn.dataset.anio = anio;
+        btn.textContent = anio;
+        medidorFechas.appendChild(btn);
       });
 
-      // 2. Renderizar láminas vacías de reserva si hay menos de 3 publicaciones
-      const faltantes = Math.max(0, espaciosEnEspera - foliosAmoxtli.length);
-      for (let i = 0; i < faltantes; i++) {
-        const numFolio = numeralesRomanos[foliosAmoxtli.length + i] || "X";
-        const reserva = document.createElement('div');
-        reserva.className = 'folio-reserva';
-        reserva.innerHTML = `
-          <div class="folio-reserva-top">
-            <span>Folio ${numFolio}</span>
-            <span>1:1 PNG</span>
-          </div>
-          <div class="folio-reserva-centro">
-            <div class="folio-reserva-glifo"><span>${numFolio}</span></div>
-            <h3>Lámina en preparación</h3>
-            <p>Espacio reservado para próxima publicación visual o manifiesto.</p>
-          </div>
-          <div class="folio-reserva-pie">Amoxtli · Archivo Abierto</div>
-        `;
-        gridFolios.appendChild(reserva);
-      }
+      medidorFechas.querySelectorAll('.btn-anio').forEach(btn => {
+        btn.addEventListener('click', () => {
+          medidorFechas.querySelectorAll('.btn-anio').forEach(b => b.classList.remove('activo'));
+          btn.classList.add('activo');
+          filtroAnioActivo = btn.dataset.anio;
+          aplicarFiltros();
+        });
+      });
     }
 
-    function abrirManuscrito(item) {
+    // 3. Renderizar las láminas en 3D (Anverso = Publicación / Reverso = Deidad Mexica)
+    function renderizarBiombo() {
+      gridFolios.innerHTML = '';
+      const totalPublicados = foliosOrdenados.length;
+
+      foliosOrdenados.forEach((item, index) => {
+        // Numeración descendente o secuencial: el más nuevo lleva el folio más alto
+        const numeroFolio = totalPublicados - index;
+        const escena = document.createElement('div');
+        escena.className = 'folio-escena-3d';
+        escena.dataset.anio = String(item.anio);
+        escena.dataset.eje = item.eje;
+
+        const visualDeidad = item.deidadImagenPng
+          ? `<img src="${item.deidadImagenPng}" alt="${item.deidadNombre}">`
+          : `<span class="reverso-deidad-glifo">${item.deidadGlifo || '&#9670;'}</span>`;
+
+        escena.innerHTML = `
+          <div class="folio-tarjeta-3d">
+            <!-- ANVERSO: LÁMINA CUADRADA 1:1 -->
+            <div class="folio-cara folio-cara-frente">
+              <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
+              <div class="folio-cuadro-superior">
+                <span class="folio-badge-num">Folio ${numeroFolio} · ${item.anio}</span>
+                <span class="folio-badge-eje">${item.ejeEtiqueta}</span>
+              </div>
+              <div class="folio-cuadro-inferior">
+                <h3 class="folio-cuadro-titulo">${item.titulo}</h3>
+                <div class="folio-cuadro-autor">${item.autor}</div>
+                <div class="folio-acciones">
+                  <button type="button" class="btn-folio-accion primario btn-abrir-texto">Leer folio</button>
+                  <button type="button" class="btn-folio-accion btn-voltear">Voltear &orarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVERSO: DEIDAD MEXICA + MENSAJE -->
+            <div class="folio-cara folio-cara-reverso">
+              <div class="reverso-sello-deidad">Deidad Regente · Folio ${numeroFolio}</div>
+              <div>
+                <div class="reverso-deidad-marco">${visualDeidad}</div>
+                <h4 class="reverso-deidad-nombre">${item.deidadNombre}</h4>
+                <div class="reverso-deidad-advocacion">${item.deidadAdvocacion}</div>
+              </div>
+              <p class="reverso-mensaje">${item.deidadMensaje}</p>
+              <div class="folio-acciones" style="margin-top:0.65rem;">
+                <button type="button" class="btn-folio-accion primario btn-abrir-texto">Abrir manuscrito</button>
+                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        escena.querySelectorAll('.btn-voltear').forEach(b => {
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            escena.classList.toggle('volteado');
+          });
+        });
+
+        escena.querySelectorAll('.btn-abrir-texto').forEach(b => {
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            abrirManuscrito(item, numeroFolio);
+          });
+        });
+
+        gridFolios.appendChild(escena);
+      });
+
+      // Si hay menos de 3 publicaciones, completa con láminas en espera (también volteables con deidades)
+      const faltantes = Math.max(0, 3 - totalPublicados);
+      for (let i = 0; i < faltantes; i++) {
+        const deidad = deidadesReserva[i % deidadesReserva.length];
+        const numRoman = ["I", "II", "III"][i] || "IV";
+        const escena = document.createElement('div');
+        escena.className = 'folio-escena-3d es-placeholder';
+        escena.dataset.anio = 'todos';
+        escena.dataset.eje = 'todos';
+
+        escena.innerHTML = `
+          <div class="folio-tarjeta-3d">
+            <div class="folio-cara folio-cara-frente es-reserva">
+              <div class="reserva-top">
+                <span>Folio ${numRoman}</span>
+                <span>Formato 1:1 PNG</span>
+              </div>
+              <div class="reserva-centro">
+                <div class="reserva-rombo"><span>${numRoman}</span></div>
+                <h3>Lámina en preparación</h3>
+                <p>Espacio reservado para próxima publicación visual o manifiesto.</p>
+              </div>
+              <div class="folio-acciones">
+                <button type="button" class="btn-folio-accion primario btn-voltear">Invocar deidad &orarr;</button>
+              </div>
+            </div>
+
+            <div class="folio-cara folio-cara-reverso">
+              <div class="reverso-sello-deidad">Augurio del Códice · Folio ${numRoman}</div>
+              <div>
+                <div class="reverso-deidad-marco">
+                  <span class="reverso-deidad-glifo">${deidad.glifo}</span>
+                </div>
+                <h4 class="reverso-deidad-nombre">${deidad.nombre}</h4>
+                <div class="reverso-deidad-advocacion">${deidad.advocacion}</div>
+              </div>
+              <p class="reverso-mensaje">${deidad.mensaje}</p>
+              <div class="folio-acciones" style="margin-top:0.65rem;">
+                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver al frente</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        escena.querySelectorAll('.btn-voltear').forEach(b => {
+          b.addEventListener('click', () => escena.classList.toggle('volteado'));
+        });
+
+        gridFolios.appendChild(escena);
+      }
+
+      activarObservadorScroll();
+    }
+
+    // 4. Despliegue progresivo tipo biombo al hacer scroll
+    function activarObservadorScroll() {
+      const laminas = document.querySelectorAll('.folio-escena-3d');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('desplegado');
+            }, idx * 120);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      laminas.forEach(lamina => observer.observe(lamina));
+    }
+
+    // Botón "Desatar el Códice" despliega todas las láminas y baja suavemente
+    document.getElementById('btn-desatar').addEventListener('click', () => {
+      document.querySelectorAll('.folio-escena-3d').forEach((lamina, idx) => {
+        setTimeout(() => lamina.classList.add('desplegado'), idx * 110);
+      });
+      document.getElementById('biombo-codice').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 5. Filtrado combinado por Año + Eje
+    function aplicarFiltros() {
+      document.querySelectorAll('.folio-escena-3d').forEach(card => {
+        if (card.classList.contains('es-placeholder')) {
+          card.classList.toggle('oculto', filtroAnioActivo !== 'todos' || filtroEjeActivo !== 'todos');
+          return;
+        }
+        const coincideAnio = (filtroAnioActivo === 'todos' || card.dataset.anio === filtroAnioActivo);
+        const coincideEje = (filtroEjeActivo === 'todos' || card.dataset.eje === filtroEjeActivo);
+        card.classList.toggle('oculto', !(coincideAnio && coincideEje));
+      });
+    }
+
+    document.querySelectorAll('.btn-cartucho').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-cartucho').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        filtroEjeActivo = btn.dataset.eje;
+        aplicarFiltros();
+      });
+    });
+
+    // 6. Visor de Manuscrito
+    function abrirManuscrito(item, numeroFolio) {
       manuscritoContenido.innerHTML = `
-        <div class="sello-folio">
-          <span class="numeral-codice">${item.folio}</span>
-          <span>${item.ejeEtiqueta} · ${item.fecha}</span>
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
+          Folio ${numeroFolio} · ${item.ejeEtiqueta} · ${item.fechaTexto}
         </div>
         <h2 class="manuscrito-titulo" id="manuscrito-titulo">${item.titulo}</h2>
-        <div class="manuscrito-tlacuilo">Tlacuilo / Autoría: ${item.autor}</div>
+        <div class="manuscrito-tlacuilo">Tlacuilo / Autoría: ${item.autor} · Deidad regente: ${item.deidadNombre}</div>
         <div class="manuscrito-lamina-grande">
           <img src="${item.imagenPng}" alt="${item.titulo}">
         </div>
@@ -909,28 +1174,10 @@
       if (e.target === visorOverlay) cerrarManuscrito();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && visorOverlay.classList.contains('abierto')) {
-        cerrarManuscrito();
-      }
+      if (e.key === 'Escape' && visorOverlay.classList.contains('abierto')) cerrarManuscrito();
     });
 
-    // Filtros por cartucho calendárico
-    document.querySelectorAll('.btn-cartucho').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.btn-cartucho').forEach(b => b.classList.remove('activo'));
-        btn.classList.add('activo');
-        const eje = btn.dataset.eje;
-
-        document.querySelectorAll('.folio-cuadro').forEach(card => {
-          if (eje === 'todos' || card.dataset.eje === eje) {
-            card.classList.remove('oculto');
-          } else {
-            card.classList.add('oculto');
-          }
-        });
-      });
-    });
-
+    construirMedidorAnios();
     renderizarBiombo();
   </script>
 </body>
