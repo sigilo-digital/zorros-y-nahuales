@@ -228,6 +228,7 @@
     .folio-cara-frente {
       z-index: 2;
       pointer-events: auto;
+      cursor: zoom-in;
     }
 
     .folio-escena-3d.volteado .folio-cara-frente {
@@ -238,19 +239,16 @@
       transform: rotateY(180deg);
       z-index: 1;
       pointer-events: none;
-      padding: 1.25rem 1.2rem;
+      padding: 0.95rem 1.05rem;
       text-align: center;
       background: radial-gradient(circle at top, rgba(230, 0, 126, 0.18) 0%, rgba(13, 15, 18, 0.98) 75%);
+      justify-content: space-between;
+      gap: 0.3rem;
     }
 
     .folio-escena-3d.volteado .folio-cara-reverso {
       z-index: 3;
       pointer-events: auto;
-    }
-
-    /* Área clicable de la lámina para ampliar */
-    .folio-zona-ampliar {
-      cursor: zoom-in;
     }
 
     .folio-cara-frente img.folio-lamina-img {
@@ -332,16 +330,18 @@
       gap: 0.45rem;
       position: relative;
       z-index: 5;
+      width: 100%;
+      flex-shrink: 0;
     }
 
     .btn-folio-accion {
       flex: 1;
-      background: rgba(13, 15, 18, 0.92);
+      background: rgba(13, 15, 18, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: var(--texto);
-      padding: 0.48rem 0.65rem;
+      padding: 0.44rem 0.65rem;
       font-family: 'Lato', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.11em;
       text-transform: uppercase;
@@ -351,7 +351,7 @@
 
     .btn-folio-accion.primario {
       border-color: var(--acento);
-      background: rgba(230, 0, 126, 0.2);
+      background: rgba(230, 0, 126, 0.22);
     }
 
     .btn-folio-accion:hover {
@@ -359,23 +359,31 @@
       border-color: var(--acento);
     }
 
-    /* Elementos de la cara trasera */
+    /* Elementos de la cara trasera (compactos para que el botón siempre quepa dentro del marco) */
     .reverso-sello-deidad {
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #c27aff;
+      flex-shrink: 0;
+    }
+
+    .reverso-cabecera-deidad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     .reverso-deidad-marco {
-      width: 96px;
-      height: 96px;
-      margin: 0.45rem auto;
+      width: 68px;
+      height: 68px;
+      margin: 0.2rem auto 0.35rem;
       border: 1.5px solid var(--acento);
-      padding: 4px;
+      padding: 3px;
       background: var(--fondo);
-      box-shadow: 0 0 20px rgba(230, 0, 126, 0.35);
+      box-shadow: 0 0 18px rgba(230, 0, 126, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -391,45 +399,46 @@
 
     .reverso-deidad-glifo {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: 2rem;
+      font-size: 1.7rem;
       color: var(--acento);
       letter-spacing: 0.05em;
     }
 
     .reverso-deidad-nombre {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.38rem;
+      font-size: 1.24rem;
       font-weight: 400;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--texto);
-      margin: 0.15rem 0 0.1rem;
+      line-height: 1.05;
+      margin: 0 0 0.1rem;
     }
 
     .reverso-deidad-advocacion {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--acento);
-      margin-bottom: 0.55rem;
+      line-height: 1.2;
     }
 
     .reverso-mensaje {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-style: italic;
       font-weight: 300;
-      line-height: 1.52;
+      line-height: 1.42;
       color: var(--texto);
-      padding: 0.55rem 0.65rem;
+      padding: 0.42rem 0.5rem;
       border-top: 1px solid rgba(230, 0, 126, 0.4);
       border-bottom: 1px solid rgba(230, 0, 126, 0.4);
-      margin: auto 0;
+      margin: 0;
     }
 
     /* Estilo especial para láminas en espera (anverso) */
     .folio-cara-frente.es-reserva {
-      padding: 1.25rem;
+      padding: 1.15rem;
       text-align: center;
       border-color: rgba(255, 255, 255, 0.22);
     }
@@ -581,6 +590,20 @@
       display: block;
     }
 
+    .manuscrito-reserva-ampliada {
+      width: min(460px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 1.4rem;
+      border: 1.5px solid rgba(194, 122, 255, 0.6);
+      background: var(--fondo);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
     .manuscrito-titulo {
       font-family: 'Londrina Solid', sans-serif;
       font-size: clamp(2rem, 4vw, 2.7rem);
@@ -703,7 +726,7 @@
     </div>
   </div>
 
-  <!-- 3. BIOMBO PLEGABLE EN 3D (PRIMERO LOS MÁS RECIENTES + BOTÓN DESPLEGAR CÓDICE) -->
+  <!-- 3. BIOMBO PLEGABLE EN 3D -->
   <main class="biombo-codice" id="biombo-codice">
     <div class="banda-lectura">
       <span>Toca la lámina para ampliar y leer · Pulsa «Invocar deidad» para girar</span>
@@ -872,7 +895,7 @@
         escena.innerHTML = `
           <div class="folio-tarjeta-3d">
             <!-- ANVERSO: TOCAR LA LÁMINA LA AGRANDA / BOTÓN INFERIOR INVOCA DEIDAD -->
-            <div class="folio-cara folio-cara-frente folio-zona-ampliar">
+            <div class="folio-cara folio-cara-frente">
               <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
               <div class="folio-cuadro-superior">
                 <span class="folio-badge-num">Folio ${numeroFolio} · ${item.anio}</span>
@@ -890,20 +913,20 @@
             <!-- REVERSO: DEIDAD MEXICA + BOTÓN PARA VOLVER AL FRENTE -->
             <div class="folio-cara folio-cara-reverso">
               <div class="reverso-sello-deidad">Deidad Regente · Folio ${numeroFolio}</div>
-              <div>
+              <div class="reverso-cabecera-deidad">
                 <div class="reverso-deidad-marco">${visualDeidad}</div>
                 <h4 class="reverso-deidad-nombre">${item.deidadNombre}</h4>
                 <div class="reverso-deidad-advocacion">${item.deidadAdvocacion}</div>
               </div>
               <p class="reverso-mensaje">${item.deidadMensaje}</p>
-              <div class="folio-acciones" style="margin-top:0.65rem;">
+              <div class="folio-acciones">
                 <button type="button" class="btn-folio-accion primario btn-voltear">&olarr; Volver al frente</button>
               </div>
             </div>
           </div>
         `;
 
-        // Tocar la lámina frontal (fuera del botón de voltear) la agranda en el modal
+        // Tocar la lámina frontal la agranda en el modal
         escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
           if (e.target.closest('.btn-voltear')) return;
           abrirManuscrito(item, numeroFolio);
@@ -955,7 +978,7 @@
 
             <div class="folio-cara folio-cara-reverso">
               <div class="reverso-sello-deidad">Augurio del Códice · Folio ${numRoman}</div>
-              <div>
+              <div class="reverso-cabecera-deidad">
                 <div class="reverso-deidad-marco">
                   <span class="reverso-deidad-glifo">${deidad.glifo}</span>
                 </div>
@@ -963,13 +986,20 @@
                 <div class="reverso-deidad-advocacion">${deidad.advocacion}</div>
               </div>
               <p class="reverso-mensaje">${deidad.mensaje}</p>
-              <div class="folio-acciones" style="margin-top:0.65rem;">
+              <div class="folio-acciones">
                 <button type="button" class="btn-folio-accion primario btn-voltear">&olarr; Volver al frente</button>
               </div>
             </div>
           </div>
         `;
 
+        // Tocar la lámina frontal la agranda en el visor
+        escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
+          if (e.target.closest('.btn-voltear')) return;
+          abrirReservaAmpliada(numRoman, deidad);
+        });
+
+        // Tocar el botón gira la carta ida y vuelta
         escena.querySelectorAll('.btn-voltear').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1039,7 +1069,7 @@
       });
     }
 
-    // 6. Visor de Manuscrito ampliado
+    // 6. Visor de Manuscrito ampliado (para láminas publicadas)
     function abrirManuscrito(item, numeroFolio) {
       manuscritoContenido.innerHTML = `
         <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
@@ -1052,6 +1082,26 @@
         </div>
         <div class="manuscrito-cuerpo">
           ${item.textoHtml || ''}
+        </div>
+      `;
+      visorOverlay.classList.add('abierto');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Visor ampliado para láminas de reserva
+    function abrirReservaAmpliada(numRoman, deidad) {
+      manuscritoContenido.innerHTML = `
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
+          Folio ${numRoman} · Formato 1:1 PNG · Amoxtli
+        </div>
+        <h2 class="manuscrito-titulo" id="manuscrito-titulo">Lámina en preparación</h2>
+        <div class="manuscrito-tlacuilo">Deidad regente del folio: ${deidad.nombre} · ${deidad.advocacion}</div>
+        <div class="manuscrito-reserva-ampliada">
+          <div class="reserva-rombo" style="width:58px; height:58px; margin-bottom:1.1rem;"><span style="font-size:1.35rem;">${numRoman}</span></div>
+          <p style="font-size:0.98rem; color:var(--texto-suave); max-width:320px;">Este espacio del códice aguarda la próxima lámina cuadrada (1:1 PNG) y manifiesto del archivo.</p>
+        </div>
+        <div class="manuscrito-cuerpo">
+          <blockquote>${deidad.mensaje}</blockquote>
         </div>
       `;
       visorOverlay.classList.add('abierto');
