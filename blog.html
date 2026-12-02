@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amoxtli · Bitácora y Códice | Zorros y Nahuales</title>
+  <title>Amoxtli · Códice Editorial | Zorros y Nahuales</title>
   <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="stylesheet" href="css/estilos.css">
   <style>
     /* =========================================================
-       AMOXTLI · CÓDICE DE TEXTOS, MANIFIESTOS Y BITÁCORA
+       AMOXTLI · ARQUITECTURA DE BIOMBO Y CÓDICE MEXICA
        ========================================================= */
     .barra-amoxtli {
       position: relative;
@@ -17,242 +17,573 @@
       pointer-events: auto;
     }
 
-    .cabecera-amoxtli {
-      max-width: 960px;
+    /* 1. CABECERA CEREMONIAL (TLACUILOLLI) */
+    .cabecera-tlacuilolli {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 1.5rem 5% 1rem;
+      padding: 1.4rem 5% 1.2rem;
       text-align: center;
       border: none !important;
     }
 
-    .cabecera-amoxtli .etiqueta-superior {
-      font-size: 0.75rem;
+    .emblema-codice {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 0.85rem;
+      padding: 4px;
+      border: 1.5px solid var(--acento);
+      outline: 1px solid rgba(194, 122, 255, 0.45);
+      outline-offset: 3px;
+      border-radius: 50%;
+      background-color: var(--fondo);
+      box-shadow: 0 0 24px rgba(230, 0, 126, 0.35);
+    }
+
+    .emblema-codice img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cabecera-tlacuilolli .etiqueta-superior {
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--acento);
       margin-bottom: 0.3rem;
     }
 
-    .cabecera-amoxtli h1 {
+    .cabecera-tlacuilolli h1 {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: clamp(2.6rem, 5.5vw, 3.8rem);
+      font-size: clamp(2.8rem, 6vw, 4.1rem);
       font-weight: 400;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       line-height: 1;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
     }
 
-    .cabecera-amoxtli p {
+    .cabecera-tlacuilolli p {
       max-width: 650px;
       margin: 0 auto;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 300;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--texto-suave);
     }
 
-    /* =========================================================
-       FILTROS Y REJILLA DE TEXTOS (CÓDICES)
-       ========================================================= */
-    .archivo-amoxtli {
-      max-width: 1080px;
-      margin: 1.5rem auto 4.5rem;
-      padding: 0 5%;
-      border: none !important;
-    }
-
-    .filtros-amoxtli {
+    /* CARTUCHOS CALENDÁRICOS (EJES DE LECTURA) */
+    .cartuchos-rumbos {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 2.2rem;
+      gap: 0.85rem;
+      margin: 1.9rem auto 2.4rem;
     }
 
-    .btn-tema {
-      background-color: transparent;
-      color: var(--texto-suave);
-      border: 1px solid var(--borde);
-      padding: 0.45rem 0.95rem;
-      font-family: 'Lato', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn-tema:hover,
-    .btn-tema.activo {
-      background-color: var(--acento);
-      border-color: var(--acento);
-      color: var(--texto);
-    }
-
-    .grid-codices {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.65rem;
-    }
-
-    .tarjeta-codice {
+    .btn-cartucho {
+      position: relative;
       background-color: var(--superficie);
-      background-image: var(--textura-obsidiana);
-      border: 1px solid var(--borde);
-      padding: 1.75rem 1.8rem 1.6rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .tarjeta-codice:hover {
-      border-color: var(--acento);
-      transform: translateY(-3px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8);
-    }
-
-    .tarjeta-codice.destacado {
-      grid-column: 1 / -1;
-      border-color: rgba(230, 0, 126, 0.48);
-    }
-
-    .tarjeta-codice.oculto {
-      display: none;
-    }
-
-    .codice-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
+      color: var(--texto-suave);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      outline: 1px solid rgba(230, 0, 126, 0.35);
+      outline-offset: -4px;
+      padding: 0.6rem 1.15rem;
+      font-family: 'Lato', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 0.65rem;
-    }
-
-    .codice-categoria {
-      color: var(--acento);
-    }
-
-    .codice-separador {
-      color: rgba(255, 255, 255, 0.25);
-    }
-
-    .codice-fecha {
-      color: var(--texto-suave);
-      font-weight: 400;
-    }
-
-    .codice-titulo {
-      font-family: 'Londrina Solid', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.05rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1.12;
-      color: var(--texto);
-      margin-bottom: 0.75rem;
-    }
-
-    .codice-extracto {
-      font-size: 0.94rem;
-      font-weight: 300;
-      line-height: 1.68;
-      color: var(--texto-suave);
-      margin-bottom: 1.35rem;
-    }
-
-    .codice-pie {
-      display: flex;
-      justify-content: space-between;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      gap: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.74rem;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
     }
 
-    .codice-autor {
-      color: #c27aff;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+    .btn-cartucho .glifo-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid currentColor;
+      font-size: 0.62rem;
+      line-height: 1;
     }
 
-    .codice-leer {
+    .btn-cartucho:hover,
+    .btn-cartucho.activo {
+      background-color: rgba(230, 0, 126, 0.16);
+      border-color: var(--acento);
+      outline-color: #c27aff;
       color: var(--texto);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--acento);
-      padding-bottom: 1px;
+      box-shadow: 0 0 18px rgba(230, 0, 126, 0.35);
     }
 
     /* =========================================================
-       LECTOR DESPLEGABLE (MODAL DE LECTURA DE CÓDICE)
+       2. BIOMBO PRINCIPAL · LÁMINAS Y COMPARTIMENTOS DE CÓDICE
        ========================================================= */
-    .visor-lectura-overlay {
+    .biombo-codice {
+      max-width: 1120px;
+      margin: 0 auto 5rem;
+      padding: 0 5%;
+      border: none !important;
+    }
+
+    /* LÁMINA I · PORTADA DEL CÓDICE (COMPARTIMENTO DOBLE) */
+    .lamina-portada {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background-color: var(--superficie);
+      background-image: var(--textura-obsidiana);
+      border: 2px solid var(--acento);
+      outline: 1px solid rgba(194, 122, 255, 0.45);
+      outline-offset: 4px;
+      margin-bottom: 2.8rem;
+      position: relative;
+    }
+
+    /* Marco cuadrado 1:1 de la portada */
+    .portada-cuadro-png {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background:
+        radial-gradient(circle at center, rgba(230, 0, 126, 0.14) 0%, rgba(13, 15, 18, 0.96) 78%);
+      border-right: 2px solid var(--acento);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .portada-cuadro-png img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Marco interior geométrico cuando aún no hay imagen de portada */
+    .marco-ritual-vacio {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed rgba(230, 0, 126, 0.55);
+      outline: 1px solid rgba(194, 122, 255, 0.25);
+      outline-offset: -8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .marco-ritual-vacio .simbolo-central {
+      width: 54px;
+      height: 54px;
+      border: 1.5px solid var(--acento);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .marco-ritual-vacio .simbolo-central span {
+      transform: rotate(-45deg);
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 1.25rem;
+      color: var(--texto);
+      letter-spacing: 0.06em;
+    }
+
+    .marco-ritual-vacio .formato-etiqueta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c27aff;
+    }
+
+    .portada-cartucho-texto {
+      padding: 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sello-folio {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 0.85rem;
+    }
+
+    .sello-folio .numeral-codice {
+      padding: 2px 8px;
+      border: 1px solid var(--acento);
+      background: rgba(230, 0, 126, 0.12);
+      color: var(--texto);
+    }
+
+    .portada-cartucho-texto h2 {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: var(--texto);
+      margin-bottom: 0.85rem;
+    }
+
+    .portada-cartucho-texto p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.68;
+      color: var(--texto-suave);
+      margin-bottom: 1.4rem;
+    }
+
+    .portada-pie {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .portada-nota-tecnica {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c27aff;
+    }
+
+    .btn-enviar-codice {
+      display: inline-block;
+      padding: 0.55rem 1.05rem;
+      border: 1px solid var(--acento);
+      background: rgba(230, 0, 126, 0.14);
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .btn-enviar-codice:hover {
+      background: var(--acento);
+    }
+
+    /* =========================================================
+       BANDA DE FLUJO BUSTRÓFEDON (SEPARADOR ROJO/MAGENTA DE CÓDICE)
+       ========================================================= */
+    .banda-lectura {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .banda-lectura::before,
+    .banda-lectura::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(230, 0, 126, 0.15), var(--acento), rgba(194, 122, 255, 0.6));
+    }
+
+    .banda-lectura span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      padding: 0.3rem 0.85rem;
+      border: 1px solid rgba(230, 0, 126, 0.55);
+      background: var(--superficie);
+    }
+
+    /* =========================================================
+       3. RETÍCULA DE FOLIOS CUADRADOS (1:1) ESTILO CÓDICE
+       ========================================================= */
+    .grid-folios-cuadrados {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.65rem;
+    }
+
+    /* Celda de Folio Publicado (Cuadrado 1:1) */
+    .folio-cuadro {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: var(--superficie);
+      background-image: var(--textura-obsidiana);
+      border: 1.5px solid var(--acento);
+      outline: 1px solid rgba(194, 122, 255, 0.35);
+      outline-offset: 3px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .folio-cuadro:hover {
+      transform: translateY(-4px);
+      border-color: #ff2a9d;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 22px rgba(230, 0, 126, 0.35);
+    }
+
+    .folio-cuadro.oculto {
+      display: none;
+    }
+
+    .folio-cuadro img.folio-lamina-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .folio-cuadro:hover img.folio-lamina-img {
+      transform: scale(1.04);
+    }
+
+    .folio-cuadro-superior {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.85rem;
+      background: linear-gradient(180deg, rgba(13, 15, 18, 0.86) 0%, rgba(13, 15, 18, 0) 100%);
+    }
+
+    .folio-badge-num {
+      background: rgba(13, 15, 18, 0.92);
+      border: 1px solid var(--acento);
+      color: var(--texto);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    .folio-badge-eje {
+      background: rgba(13, 15, 18, 0.92);
+      border: 1px solid #c27aff;
+      color: #c27aff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    .folio-cuadro-inferior {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem 0.95rem 0.9rem;
+      background: linear-gradient(0deg, rgba(13, 15, 18, 0.96) 58%, rgba(13, 15, 18, 0) 100%);
+    }
+
+    .folio-cuadro-titulo {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: var(--texto);
+      margin-bottom: 0.25rem;
+    }
+
+    .folio-cuadro-autor {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--acento);
+    }
+
+    /* Celdas de Reserva / Espacio Vacío en Espera de PNGs */
+    .folio-reserva {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: rgba(22, 24, 29, 0.72);
+      background-image: var(--textura-obsidiana);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      outline: 1px dashed rgba(230, 0, 126, 0.35);
+      outline-offset: -8px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .folio-reserva-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    .folio-reserva-centro {
+      margin: auto 0;
+    }
+
+    .folio-reserva-glifo {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 0.75rem;
+      border: 1px solid rgba(194, 122, 255, 0.55);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .folio-reserva-glifo span {
+      transform: rotate(-45deg);
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 0.95rem;
+      color: #c27aff;
+    }
+
+    .folio-reserva-centro h3 {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--texto);
+      margin-bottom: 0.35rem;
+    }
+
+    .folio-reserva-centro p {
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--texto-suave);
+    }
+
+    .folio-reserva-pie {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(230, 0, 126, 0.85);
+    }
+
+    /* =========================================================
+       4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
+       ========================================================= */
+    .visor-manuscrito-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(10, 11, 14, 0.92);
-      backdrop-filter: blur(4px);
+      background: rgba(10, 11, 14, 0.94);
+      backdrop-filter: blur(5px);
       overflow-y: auto;
-      padding: 2.5rem 1rem;
+      padding: 2.2rem 1rem;
     }
 
-    .visor-lectura-overlay.abierto {
+    .visor-manuscrito-overlay.abierto {
       display: flex;
       justify-content: center;
       align-items: flex-start;
     }
 
-    .visor-lectura-caja {
-      width: min(760px, 100%);
+    /* Pergamino con doble marco geométrico de códice */
+    .pergamino-obsidiana {
+      width: min(820px, 100%);
       background-color: var(--superficie);
       background-image: var(--textura-obsidiana);
-      border: 1px solid var(--acento);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95);
-      padding: 2.6rem 2.8rem 2.8rem;
+      border: 2px solid var(--acento);
+      outline: 1px solid #c27aff;
+      outline-offset: 5px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.98);
+      padding: 2.4rem 2.6rem 2.6rem;
       position: relative;
       margin: auto 0;
-      animation: abrirCodice 0.28s ease-out;
+      animation: desplegarBiombo 0.28s ease-out;
     }
 
-    @keyframes abrirCodice {
-      from { opacity: 0; transform: translateY(12px); }
+    @keyframes desplegarBiombo {
+      from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .btn-cerrar-lectura {
+    .btn-cerrar-manuscrito {
       position: absolute;
       top: 1rem;
-      right: 1.1rem;
-      background: rgba(13, 15, 18, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      right: 1rem;
+      background: rgba(13, 15, 18, 0.9);
+      border: 1px solid var(--acento);
       color: var(--texto);
       width: 34px;
       height: 34px;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       line-height: 1;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .btn-cerrar-lectura:hover {
+    .btn-cerrar-manuscrito:hover {
       background: var(--acento);
-      border-color: var(--acento);
     }
 
-    .lectura-titulo {
+    .manuscrito-lamina-grande {
+      width: min(460px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 1.6rem;
+      border: 1.5px solid var(--acento);
+      outline: 1px solid rgba(194, 122, 255, 0.45);
+      outline-offset: 3px;
+      overflow: hidden;
+      background: var(--fondo);
+    }
+
+    .manuscrito-lamina-grande img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .manuscrito-titulo {
       font-family: 'Londrina Solid', sans-serif;
       font-size: clamp(2rem, 4vw, 2.7rem);
       font-weight: 400;
@@ -260,21 +591,21 @@
       text-transform: uppercase;
       line-height: 1.08;
       color: var(--texto);
-      margin: 0.4rem 0 0.75rem;
+      margin: 0.4rem 0 0.6rem;
     }
 
-    .lectura-submeta {
+    .manuscrito-tlacuilo {
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #c27aff;
-      padding-bottom: 1.2rem;
-      margin-bottom: 1.6rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1.5px solid rgba(230, 0, 126, 0.45);
     }
 
-    .lectura-cuerpo p {
+    .manuscrito-cuerpo p {
       font-size: 1.02rem;
       font-weight: 300;
       line-height: 1.82;
@@ -282,13 +613,29 @@
       margin-bottom: 1.25rem;
     }
 
-    .lectura-cuerpo blockquote {
-      margin: 1.5rem 0;
-      padding: 0.9rem 1.2rem;
-      border-left: 2px solid var(--acento);
-      background: rgba(230, 0, 126, 0.06);
+    /* Capitular decorada estilo códice en el primer párrafo */
+    .manuscrito-cuerpo p:first-of-type::first-letter {
+      float: left;
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 3.3rem;
+      line-height: 0.85;
+      padding: 0.25rem 0.55rem 0.2rem;
+      margin: 0.15rem 0.65rem 0.1rem 0;
+      color: var(--texto);
+      background: rgba(230, 0, 126, 0.16);
+      border: 1.5px solid var(--acento);
+    }
+
+    /* Cita en cartucho ritual */
+    .manuscrito-cuerpo blockquote {
+      margin: 1.6rem 0;
+      padding: 1rem 1.3rem;
+      border: 1px solid var(--acento);
+      outline: 1px solid rgba(194, 122, 255, 0.4);
+      outline-offset: -4px;
+      background: rgba(230, 0, 126, 0.07);
       font-style: italic;
-      color: var(--texto-suave);
+      color: var(--texto);
     }
 
     /* =========================================================
@@ -299,34 +646,41 @@
         padding: 0.75rem 0.75rem 0.4rem;
       }
 
-      .cabecera-amoxtli {
+      .cabecera-tlacuilolli {
         padding: 0.8rem 5% 0.6rem;
       }
 
-      .cabecera-amoxtli p {
-        font-size: 0.88rem;
+      .cartuchos-rumbos {
+        gap: 0.5rem;
+        margin: 1.3rem auto 1.8rem;
       }
 
-      .grid-codices {
+      .btn-cartucho {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.66rem;
+      }
+
+      .lamina-portada {
         grid-template-columns: 1fr;
-        gap: 1.2rem;
       }
 
-      .tarjeta-codice {
-        padding: 1.35rem 1.25rem 1.3rem;
+      .portada-cuadro-png {
+        border-right: none;
+        border-bottom: 2px solid var(--acento);
       }
 
-      .visor-lectura-overlay {
-        padding: 1rem 0.75rem;
+      .portada-cartucho-texto {
+        padding: 1.4rem 1.25rem;
       }
 
-      .visor-lectura-caja {
-        padding: 2rem 1.3rem 1.8rem;
+      .grid-folios-cuadrados {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
       }
 
-      .lectura-cuerpo p {
-        font-size: 0.96rem;
-        line-height: 1.72;
+      .pergamino-obsidiana {
+        padding: 2.2rem 1.2rem 1.8rem;
+        outline-offset: 2px;
       }
     }
   </style>
@@ -358,29 +712,78 @@
     </nav>
   </header>
 
-  <section class="cabecera-amoxtli">
-    <p class="etiqueta-superior">Bitácora · Palabra Escrita y Pensamiento</p>
+  <!-- 1. CABECERA CEREMONIAL (TLACUILOLLI) -->
+  <section class="cabecera-tlacuilolli">
+    <div class="emblema-codice">
+      <img src="img/logo.png" alt="Emblema Zorros y Nahuales">
+    </div>
+    <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
-    <p>Códice vivo de reflexiones, genealogía del colectivo, notas de proceso y pensamiento crítico alrededor del arte corporal, el territorio y la acción escénica.</p>
+    <p>Biombo editorial de Zorros y Nahuales. Un espacio dedicado exclusivamente a manifiestos artísticos, obra gráfica en formato cuadrado, ensayos y escritura crítica de creadores invitados.</p>
+
+    <!-- CARTUCHOS CALENDÁRICOS DE LECTURA -->
+    <div class="cartuchos-rumbos">
+      <button class="btn-cartucho activo" data-eje="todos">
+        <span class="glifo-num">IV</span> Todos los Folios
+      </button>
+      <button class="btn-cartucho" data-eje="manifiesto">
+        <span class="glifo-num">I</span> Manifiestos
+      </button>
+      <button class="btn-cartucho" data-eje="grafica">
+        <span class="glifo-num">II</span> Obra Gráfica
+      </button>
+      <button class="btn-cartucho" data-eje="pensamiento">
+        <span class="glifo-num">III</span> Pensamiento
+      </button>
+    </div>
   </section>
 
-  <!-- ARCHIVO DE TEXTOS -->
-  <section class="archivo-amoxtli">
-    <div class="filtros-amoxtli">
-      <button class="btn-tema activo" data-tema="todos">Todos</button>
-      <button class="btn-tema" data-tema="genealogia">Genealogía</button>
-      <button class="btn-tema" data-tema="proceso">Procesos</button>
-      <button class="btn-tema" data-tema="ensayo">Pensamiento</button>
+  <!-- 2. BIOMBO DEL CÓDICE -->
+  <main class="biombo-codice">
+
+    <!-- LÁMINA I · PORTADA DEL CÓDICE -->
+    <article class="lamina-portada">
+      <div class="portada-cuadro-png">
+        <!-- Cuando tengas una imagen PNG cuadrada de portada (1:1), descomenta la línea de abajo y pon su ruta: -->
+        <!-- <img src="img/portada-amoxtli.png" alt="Portada Amoxtli · Códice 01"> -->
+        <div class="marco-ritual-vacio">
+          <div class="simbolo-central"><span>I</span></div>
+          <span class="formato-etiqueta">Lámina Cuadrada · 1:1 PNG</span>
+        </div>
+      </div>
+
+      <div class="portada-cartucho-texto">
+        <div>
+          <div class="sello-folio">
+            <span class="numeral-codice">Folio I</span>
+            <span>Apertura de Códice · Convocatoria Abierta</span>
+          </div>
+          <h2>El biombo en blanco: palabra, trazo y manifiesto</h2>
+          <p>Amoxtli abre sus láminas a artistas, performers, escritores y creadores visuales que deseen publicar manifiestos, reflexiones o piezas gráficas en formato cuadrado dentro de este códice digital.</p>
+        </div>
+
+        <div class="portada-pie">
+          <span class="portada-nota-tecnica">Formato de entrega: PNG 1:1 + Texto</span>
+          <a href="index.html#contacto" class="btn-enviar-codice">Proponer publicación &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- BANDA DE LECTURA BUSTRÓFEDON -->
+    <div class="banda-lectura">
+      <span>Despliegue de Láminas · Folios Cuadrados</span>
     </div>
 
-    <div class="grid-codices" id="grid-codices"></div>
-  </section>
+    <!-- 3. RETÍCULA DE FOLIOS CUADRADOS (1:1) -->
+    <section class="grid-folios-cuadrados" id="grid-folios"></section>
 
-  <!-- MODAL LECTOR DE CÓDICE -->
-  <div class="visor-lectura-overlay" id="visor-lectura" role="dialog" aria-modal="true" aria-labelledby="lectura-titulo">
-    <article class="visor-lectura-caja">
-      <button class="btn-cerrar-lectura" id="btn-cerrar-lectura" title="Cerrar texto">&times;</button>
-      <div id="lectura-contenido"></div>
+  </main>
+
+  <!-- 4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
+  <div class="visor-manuscrito-overlay" id="visor-manuscrito" role="dialog" aria-modal="true" aria-labelledby="manuscrito-titulo">
+    <article class="pergamino-obsidiana">
+      <button class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
+      <div id="manuscrito-contenido"></div>
     </article>
   </div>
 
@@ -392,140 +795,134 @@
     </div>
     <div>
       <p>Archivo vivo de Zorros y Nahuales.</p>
-      <p>Amoxtli · Memoria escrita.</p>
+      <p>Amoxtli · Códice Digital.</p>
     </div>
   </footer>
 
   <script>
     // =========================================================
-    // BASE DE DATOS DE TEXTOS (AMOXTLI)
-    // Agrega aquí nuevos ensayos o crónicas copiando un bloque {}
+    // LÁMINAS PUBLICADAS EN AMOXTLI (FORMATO CUADRADO 1:1 PNG)
     // =========================================================
-    const textosAmoxtli = [
+    // Cuando vayas a subir una publicación nueva:
+    // 1. Sube tu imagen cuadrada (ej. 1080x1080 px) a la carpeta img/
+    // 2. Copia el bloque de ejemplo comentado, pégalo dentro de [ ... ] y llena los datos.
+    const foliosAmoxtli = [
+      /*
       {
-        id: "del-ritual-a-la-gestion",
-        tema: "genealogia",
-        categoria: "Genealogía del Colectivo",
-        fecha: "Archivo Fundacional · 2024 – 2026",
-        autor: "Dirección y Gestión · Zorros y Nahuales",
-        lectura: "3 min de lectura",
-        destacado: true,
-        titulo: "Del umbral esotérico al cuerpo en territorio: genealogía de Zorros y Nahuales",
-        extracto: "Zorros y Nahuales nació en el cruce entre la práctica esotérica, el oficio ritual y la necesidad de convocar el cuerpo como espacio de revelación. Esta nota traza cómo esa semilla inicial mutó hacia una plataforma de arte corporal y gestión cultural abierta a múltiples poéticas.",
-        contenidoHtml: `
-          <p>Antes de articularse como una plataforma de investigación escénica y gestión cultural, <strong>Zorros y Nahuales</strong> germinó en el terreno de la práctica esotérica y el trabajo ritual. Aquel impulso inicial no entendía el rito como espectáculo, sino como una tecnología íntima para mover la percepción, dialogar con la memoria y habitar el umbral entre lo visible y lo simbólico.</p>
-          <p>Esa raíz marcó nuestras primeras apariciones públicas —como las acciones rituales presentadas en FARO Aragón durante 2024 y posteriormente el ciclo <em>Tezcatlipoca: Rituales del Caos</em> en el Museo UNAM Hoy en 2025—. En ellas, el cuerpo operó como altar, espejo y vehículo de cuestionamiento frente al espacio museal y comunitario.</p>
-          <blockquote>“Reconocer de dónde venimos no encierra el futuro de quienes colaboran hoy: permite que el ritual sea una raíz compartida, mientras cada artista conserva absoluta libertad sobre su lenguaje y su búsqueda.”</blockquote>
-          <p>Con el crecimiento del proyecto y el encuentro con creadores de distintas disciplinas —danza, performance, artes visuales, sonido y registro documental—, decidimos trazar una frontera clara: separar la vertiente estrictamente espiritual y de consulta esotérica hacia su propio cauce independiente, para consolidar a <strong>Zorros y Nahuales</strong> como un colectivo y plataforma dedicada al arte corporal, la producción en territorio y la gestión cultural.</p>
-          <p>Hoy, el colectivo no exige una única temática ni limita las piezas al rito; abre el espacio para que cada cuerpo enuncie sus propias urgencias políticas, poéticas y territoriales en el Valle de México y el Estado de México.</p>
+        folio: "Folio II",
+        eje: "manifiesto", // Opciones: "manifiesto", "grafica", "pensamiento"
+        ejeEtiqueta: "Manifiesto",
+        imagenPng: "img/nombre-de-tu-archivo.png",
+        titulo: "Título de la publicación o manifiesto",
+        autor: "Nombre del artista o colectivo (@instagram)",
+        fecha: "Mes y año",
+        textoHtml: `
+          <p>Primer párrafo del manifiesto o texto acompañante. La primera letra se decorará automáticamente como capitular de códice.</p>
+          <blockquote>“Cita destacada en cartucho ritual.”</blockquote>
+          <p>Segundo párrafo del texto. Si la publicación es únicamente gráfica, puedes dejar solo una breve ficha técnica de la obra.</p>
         `
       },
-      {
-        id: "bitacora-violencia-cegada-2026",
-        tema: "proceso",
-        categoria: "Bitácora de Proceso",
-        fecha: "Febrero – Octubre de 2026 · Nezahualcóyotl",
-        autor: "Laboratorio Territorial · Edomex",
-        lectura: "4 min de lectura",
-        destacado: false,
-        titulo: "Violencia cegada, muerte anestesiada: el sonidero como dispositivo escénico",
-        extracto: "Notas sobre el proceso de investigación corporal desarrollado en el Estado de México durante 2026, culminando en una activación escénica en formato sonidero dentro de Galería Canalla.",
-        contenidoHtml: `
-          <p>Iniciado en febrero de 2026 junto a artistas emergentes y residentes del Estado de México, <em>Violencia cegada, muerte anestesiada</em> surgió de una pregunta urgente: ¿cómo reacciona el cuerpo cuando la violencia cotidiana deja de percibirse como excepción y se vuelve paisaje anestesiado?</p>
-          <p>A lo largo de meses de trabajo en territorio, laboratorio corporal y documentación audiovisual, el proceso buscó desbordar el formato tradicional de exhibición. En lugar de encerrar las piezas en el silencio solemne de la galería, el proyecto desembocó en una activación escénica en formato <strong>sonidero</strong> en Galería Canalla (Nezahualcóyotl).</p>
-          <p>El sonido amplificado, la calle como resonancia y el cuerpo colectivo permitieron transformar la denuncia en presencia física compartida, devolviendo al territorio una memoria activa de lo vivido.</p>
-        `
-      },
-      {
-        id: "cuerpo-y-cartografia-4-rumbos",
-        tema: "ensayo",
-        categoria: "Pensamiento · Cartografía",
-        fecha: "Cuaderno de Ohtli · 2025",
-        autor: "Archivo Vivo · Zorros y Nahuales",
-        lectura: "3 min de lectura",
-        destacado: false,
-        titulo: "Habitar los Cuatro Rumbos: el mapa como memoria viva del performance",
-        extracto: "Por qué cartografiar nuestras activaciones entre el Norte, Oriente, Centro y Sur del Valle de México transforma el registro efímero en huella territorial.",
-        contenidoHtml: `
-          <p>El performance suele pensarse como un arte que desaparece en el instante mismo en que concluye la acción. Sin embargo, cada encuentro deja una marca en el espacio que lo sostuvo y en la comunidad que lo presenció.</p>
-          <p>Organizar nuestra trayectoria a través de los <strong>Cuatro Rumbos</strong> responde a la necesidad de leer la ciudad no como un plano abstracto, sino como un territorio con tensiones, historias y energías propias: desde la periferia norte en Gustavo A. Madero y el oriente en Iztapalapa y Nezahualcóyotl, hasta el corazón histórico de la ciudad.</p>
-          <p>Cada punto iluminado en <em>Ohtli</em> es la constatación de una alianza entre artistas, espacios independientes, recintos públicos y miradas de registro que sostienen la memoria de lo efímero.</p>
-        `
-      }
+      */
     ];
 
-    const gridCodices = document.getElementById('grid-codices');
-    const visorOverlay = document.getElementById('visor-lectura');
-    const lecturaContenido = document.getElementById('lectura-contenido');
-    const btnCerrarLectura = document.getElementById('btn-cerrar-lectura');
+    // Número de espacios en blanco que se muestran mientras aún no hay publicaciones
+    const espaciosEnEspera = 3;
 
-    function renderizarCodices() {
-      gridCodices.innerHTML = '';
-      textosAmoxtli.forEach(texto => {
-        const card = document.createElement('article');
-        card.className = `tarjeta-codice ${texto.destacado ? 'destacado' : ''}`;
-        card.dataset.tema = texto.tema;
-        card.innerHTML = `
-          <div>
-            <div class="codice-meta">
-              <span class="codice-categoria">${texto.categoria}</span>
-              <span class="codice-separador">&bull;</span>
-              <span class="codice-fecha">${texto.fecha}</span>
-            </div>
-            <h2 class="codice-titulo">${texto.titulo}</h2>
-            <p class="codice-extracto">${texto.extracto}</p>
+    const gridFolios = document.getElementById('grid-folios');
+    const visorOverlay = document.getElementById('visor-manuscrito');
+    const manuscritoContenido = document.getElementById('manuscrito-contenido');
+    const btnCerrar = document.getElementById('btn-cerrar-manuscrito');
+
+    const numeralesRomanos = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
+    function renderizarBiombo() {
+      gridFolios.innerHTML = '';
+
+      // 1. Renderizar los folios reales que hayas agregado en foliosAmoxtli
+      foliosAmoxtli.forEach((item, index) => {
+        const tarjeta = document.createElement('article');
+        tarjeta.className = 'folio-cuadro';
+        tarjeta.dataset.eje = item.eje;
+        tarjeta.innerHTML = `
+          <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
+          <div class="folio-cuadro-superior">
+            <span class="folio-badge-num">${item.folio || 'Folio ' + numeralesRomanos[index]}</span>
+            <span class="folio-badge-eje">${item.ejeEtiqueta}</span>
           </div>
-          <div class="codice-pie">
-            <span class="codice-autor">${texto.autor}</span>
-            <span class="codice-leer">Leer códice &rarr;</span>
+          <div class="folio-cuadro-inferior">
+            <h3 class="folio-cuadro-titulo">${item.titulo}</h3>
+            <div class="folio-cuadro-autor">${item.autor}</div>
           </div>
         `;
-        card.addEventListener('click', () => abrirCodice(texto));
-        gridCodices.appendChild(card);
+        tarjeta.addEventListener('click', () => abrirManuscrito(item));
+        gridFolios.appendChild(tarjeta);
       });
+
+      // 2. Renderizar láminas vacías de reserva si hay menos de 3 publicaciones
+      const faltantes = Math.max(0, espaciosEnEspera - foliosAmoxtli.length);
+      for (let i = 0; i < faltantes; i++) {
+        const numFolio = numeralesRomanos[foliosAmoxtli.length + i] || "X";
+        const reserva = document.createElement('div');
+        reserva.className = 'folio-reserva';
+        reserva.innerHTML = `
+          <div class="folio-reserva-top">
+            <span>Folio ${numFolio}</span>
+            <span>1:1 PNG</span>
+          </div>
+          <div class="folio-reserva-centro">
+            <div class="folio-reserva-glifo"><span>${numFolio}</span></div>
+            <h3>Lámina en preparación</h3>
+            <p>Espacio reservado para próxima publicación visual o manifiesto.</p>
+          </div>
+          <div class="folio-reserva-pie">Amoxtli · Archivo Abierto</div>
+        `;
+        gridFolios.appendChild(reserva);
+      }
     }
 
-    function abrirCodice(texto) {
-      lecturaContenido.innerHTML = `
-        <div class="codice-meta">
-          <span class="codice-categoria">${texto.categoria}</span>
-          <span class="codice-separador">&bull;</span>
-          <span class="codice-fecha">${texto.lectura}</span>
+    function abrirManuscrito(item) {
+      manuscritoContenido.innerHTML = `
+        <div class="sello-folio">
+          <span class="numeral-codice">${item.folio}</span>
+          <span>${item.ejeEtiqueta} · ${item.fecha}</span>
         </div>
-        <h2 class="lectura-titulo" id="lectura-titulo">${texto.titulo}</h2>
-        <div class="lectura-submeta">${texto.autor} · ${texto.fecha}</div>
-        <div class="lectura-cuerpo">
-          ${texto.contenidoHtml}
+        <h2 class="manuscrito-titulo" id="manuscrito-titulo">${item.titulo}</h2>
+        <div class="manuscrito-tlacuilo">Tlacuilo / Autoría: ${item.autor}</div>
+        <div class="manuscrito-lamina-grande">
+          <img src="${item.imagenPng}" alt="${item.titulo}">
+        </div>
+        <div class="manuscrito-cuerpo">
+          ${item.textoHtml || ''}
         </div>
       `;
       visorOverlay.classList.add('abierto');
       document.body.style.overflow = 'hidden';
     }
 
-    function cerrarCodice() {
+    function cerrarManuscrito() {
       visorOverlay.classList.remove('abierto');
       document.body.style.overflow = '';
     }
 
-    btnCerrarLectura.addEventListener('click', cerrarCodice);
+    btnCerrar.addEventListener('click', cerrarManuscrito);
     visorOverlay.addEventListener('click', (e) => {
-      if (e.target === visorOverlay) cerrarCodice();
+      if (e.target === visorOverlay) cerrarManuscrito();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && visorOverlay.classList.contains('abierto')) {
-        cerrarCodice();
+        cerrarManuscrito();
       }
     });
 
-    // Filtros por eje temático
-    document.querySelectorAll('.btn-tema').forEach(btn => {
+    // Filtros por cartucho calendárico
+    document.querySelectorAll('.btn-cartucho').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.btn-tema').forEach(b => b.classList.remove('activo'));
+        document.querySelectorAll('.btn-cartucho').forEach(b => b.classList.remove('activo'));
         btn.classList.add('activo');
-        const tema = btn.dataset.tema;
+        const eje = btn.dataset.eje;
 
-        document.querySelectorAll('.tarjeta-codice').forEach(card => {
-          if (tema === 'todos' || card.dataset.tema === tema) {
+        document.querySelectorAll('.folio-cuadro').forEach(card => {
+          if (eje === 'todos' || card.dataset.eje === eje) {
             card.classList.remove('oculto');
           } else {
             card.classList.add('oculto');
@@ -534,7 +931,7 @@
       });
     });
 
-    renderizarCodices();
+    renderizarBiombo();
   </script>
 </body>
 </html>
