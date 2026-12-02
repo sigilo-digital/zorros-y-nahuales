@@ -27,7 +27,6 @@
       box-shadow: none !important;
     }
 
-    /* Sobrescribe position:absolute de .barra-superior para que no tape el título */
     header.barra-superior.barra-amoxtli {
       position: relative !important;
       top: auto !important;
@@ -132,7 +131,7 @@
     }
 
     /* =========================================================
-       3. BIOMBO PLEGABLE EN 3D
+       3. BIOMBO PLEGABLE EN 3D (CUADRÍCULA PRINCIPAL)
        ========================================================= */
     .biombo-codice {
       max-width: 1120px;
@@ -141,7 +140,6 @@
       perspective: 1600px;
     }
 
-    /* Banda instructiva resaltada */
     .banda-lectura {
       display: flex;
       align-items: center;
@@ -224,7 +222,6 @@
       justify-content: space-between;
     }
 
-    /* Control de clics entre frente y reverso al girar */
     .folio-cara-frente {
       z-index: 2;
       pointer-events: auto;
@@ -239,11 +236,11 @@
       transform: rotateY(180deg);
       z-index: 1;
       pointer-events: none;
-      padding: 0.95rem 1.05rem;
+      padding: 0.9rem 1rem;
       text-align: center;
-      background: radial-gradient(circle at top, rgba(230, 0, 126, 0.18) 0%, rgba(13, 15, 18, 0.98) 75%);
+      background: radial-gradient(circle at 50% 34%, rgba(230, 0, 126, 0.22) 0%, rgba(13, 15, 18, 0.98) 74%);
       justify-content: space-between;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }
 
     .folio-escena-3d.volteado .folio-cara-reverso {
@@ -359,7 +356,9 @@
       border-color: var(--acento);
     }
 
-    /* Elementos de la cara trasera (compactos para que el botón siempre quepa dentro del marco) */
+    /* =========================================================
+       DEIDAD LIBRE SIN RECUADRO + HALO ROSADO (REVERSO TARJETA)
+       ========================================================= */
     .reverso-sello-deidad {
       font-size: 0.58rem;
       font-weight: 700;
@@ -376,32 +375,29 @@
       flex-shrink: 0;
     }
 
-    .reverso-deidad-marco {
-      width: 68px;
-      height: 68px;
-      margin: 0.2rem auto 0.35rem;
-      border: 1.5px solid var(--acento);
-      padding: 3px;
-      background: var(--fondo);
-      box-shadow: 0 0 18px rgba(230, 0, 126, 0.35);
+    .reverso-deidad-figura {
+      height: 92px;
+      margin: 0.1rem auto 0.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
-    .reverso-deidad-marco img {
-      width: 100%;
+    .reverso-deidad-figura img {
       height: 100%;
-      object-fit: cover;
+      width: auto;
+      max-width: 130px;
+      object-fit: contain;
       display: block;
+      filter: drop-shadow(0 0 14px rgba(230, 0, 126, 0.9)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
     }
 
     .reverso-deidad-glifo {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: 1.7rem;
-      color: var(--acento);
-      letter-spacing: 0.05em;
+      font-size: 2.3rem;
+      line-height: 1;
+      color: var(--texto);
+      text-shadow: 0 0 18px rgba(230, 0, 126, 0.95), 0 0 6px #c27aff;
     }
 
     .reverso-deidad-nombre {
@@ -416,7 +412,7 @@
     }
 
     .reverso-deidad-advocacion {
-      font-size: 0.6rem;
+      font-size: 0.59rem;
       font-weight: 700;
       letter-spacing: 0.11em;
       text-transform: uppercase;
@@ -425,12 +421,12 @@
     }
 
     .reverso-mensaje {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-style: italic;
       font-weight: 300;
-      line-height: 1.42;
+      line-height: 1.4;
       color: var(--texto);
-      padding: 0.42rem 0.5rem;
+      padding: 0.38rem 0.45rem;
       border-top: 1px solid rgba(230, 0, 126, 0.4);
       border-bottom: 1px solid rgba(230, 0, 126, 0.4);
       margin: 0;
@@ -493,7 +489,6 @@
       margin: 0;
     }
 
-    /* Botón inferior centrado para desplegar el resto del códice */
     .desplegar-mas-wrapper {
       margin-top: 2.4rem;
       text-align: center;
@@ -519,17 +514,18 @@
     }
 
     /* =========================================================
-       4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA (MODAL)
+       4. VISOR AMPLIADO GIRATORIO 3D (OBRA / DEIDAD REGENTE)
        ========================================================= */
     .visor-manuscrito-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(10, 11, 14, 0.94);
-      backdrop-filter: blur(5px);
+      background: rgba(10, 11, 14, 0.95);
+      backdrop-filter: blur(6px);
       overflow-y: auto;
-      padding: 2.2rem 1rem;
+      padding: 2rem 1rem 3rem;
+      perspective: 1800px;
     }
 
     .visor-manuscrito-overlay.abierto {
@@ -538,16 +534,17 @@
       align-items: flex-start;
     }
 
-    .pergamino-obsidiana {
-      width: min(820px, 100%);
-      background-color: var(--superficie);
-      background-image: var(--textura-obsidiana);
-      border: 2px solid var(--acento);
-      box-shadow: inset 0 0 0 5px var(--superficie), inset 0 0 0 6px #c27aff, 0 30px 80px rgba(0, 0, 0, 0.98);
-      padding: 2.4rem 2.6rem 2.6rem;
-      position: relative;
+    .visor-escena-modal {
+      width: min(880px, 100%);
       margin: auto 0;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.36, 0.64, 1);
       animation: desplegarBiomboModal 0.28s ease-out;
+    }
+
+    .visor-escena-modal.girado {
+      transform: rotateY(180deg);
     }
 
     @keyframes desplegarBiomboModal {
@@ -555,18 +552,64 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .pergamino-obsidiana {
+      width: 100%;
+      background-color: var(--superficie);
+      background-image: var(--textura-obsidiana);
+      border: 2px solid var(--acento);
+      box-shadow: inset 0 0 0 5px var(--superficie), inset 0 0 0 6px #c27aff, 0 30px 80px rgba(0, 0, 0, 0.98);
+      padding: 2.3rem 2.5rem 2.4rem;
+      position: relative;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .pergamino-frente {
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .visor-escena-modal.girado .pergamino-frente {
+      pointer-events: none;
+    }
+
+    .pergamino-reverso {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      transform: rotateY(180deg);
+      z-index: 1;
+      pointer-events: none;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(230, 0, 126, 0.22) 0%, rgba(19, 21, 27, 0.98) 72%),
+        var(--superficie);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 540px;
+    }
+
+    .visor-escena-modal.girado .pergamino-reverso {
+      z-index: 3;
+      pointer-events: auto;
+    }
+
     .btn-cerrar-manuscrito {
       position: absolute;
-      top: 1.1rem;
-      right: 1.1rem;
-      background: rgba(13, 15, 18, 0.9);
-      border: 1px solid var(--acento);
+      top: 1.15rem;
+      right: 1.15rem;
+      background: rgba(13, 15, 18, 0.92);
+      border: 1.5px solid var(--acento);
       color: var(--texto);
-      width: 34px;
-      height: 34px;
-      font-size: 1.35rem;
+      width: 36px;
+      height: 36px;
+      font-size: 1.4rem;
       line-height: 1;
       cursor: pointer;
+      z-index: 10;
       transition: all 0.2s ease;
     }
 
@@ -574,10 +617,11 @@
       background: var(--acento);
     }
 
+    /* Lámina grande abarcando casi todo el recuadro gris */
     .manuscrito-lamina-grande {
-      width: min(500px, 100%);
+      width: 100%;
       aspect-ratio: 1 / 1;
-      margin: 0 auto 1.6rem;
+      margin: 0 auto 1.8rem;
       border: 1.5px solid var(--acento);
       overflow: hidden;
       background: var(--fondo);
@@ -591,10 +635,11 @@
     }
 
     .manuscrito-reserva-ampliada {
-      width: min(460px, 100%);
+      width: 100%;
       aspect-ratio: 1 / 1;
-      margin: 0 auto 1.4rem;
-      border: 1.5px solid rgba(194, 122, 255, 0.6);
+      max-height: 520px;
+      margin: 0 auto 1.6rem;
+      border: 1.5px solid rgba(194, 122, 255, 0.55);
       background: var(--fondo);
       display: flex;
       flex-direction: column;
@@ -606,13 +651,14 @@
 
     .manuscrito-titulo {
       font-family: 'Londrina Solid', sans-serif;
-      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-size: clamp(2.1rem, 4.2vw, 2.9rem);
       font-weight: 400;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1.08;
+      line-height: 1.06;
       color: var(--texto);
-      margin: 0.4rem 0 0.6rem;
+      margin: 0.35rem 0 0.55rem;
+      padding-right: 2.5rem;
     }
 
     .manuscrito-tlacuilo {
@@ -621,15 +667,15 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #c27aff;
-      padding-bottom: 1.15rem;
-      margin-bottom: 1.5rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.4rem;
       border-bottom: 1.5px solid rgba(230, 0, 126, 0.45);
     }
 
     .manuscrito-cuerpo p {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 300;
-      line-height: 1.82;
+      line-height: 1.84;
       color: var(--texto);
       margin-bottom: 1.25rem;
     }
@@ -653,6 +699,94 @@
       background: rgba(230, 0, 126, 0.07);
       font-style: italic;
       color: var(--texto);
+    }
+
+    /* Pie del visor con el botón de girar hacia la deidad */
+    .manuscrito-pie-girar {
+      margin-top: 1.8rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid rgba(230, 0, 126, 0.4);
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-girar-modal {
+      background: rgba(230, 0, 126, 0.2);
+      border: 1.5px solid var(--acento);
+      color: var(--texto);
+      padding: 0.78rem 1.8rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-girar-modal:hover {
+      background: var(--acento);
+      box-shadow: 0 0 22px rgba(230, 0, 126, 0.6);
+    }
+
+    /* Deidad en grande libre con halo rosado en el reverso del visor */
+    .modal-deidad-figura-grande {
+      margin: 0.8rem auto 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-deidad-figura-grande img {
+      max-height: 290px;
+      width: auto;
+      max-width: 90%;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 0 26px rgba(230, 0, 126, 0.95))
+        drop-shadow(0 0 8px rgba(255, 120, 195, 0.75))
+        drop-shadow(0 12px 20px rgba(0, 0, 0, 0.95));
+    }
+
+    .modal-deidad-glifo-grande {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: var(--texto);
+      text-shadow: 0 0 32px rgba(230, 0, 126, 0.98), 0 0 12px #c27aff;
+    }
+
+    .modal-deidad-augurio {
+      max-width: 580px;
+      margin: 0.5rem auto 1.3rem;
+      font-size: 1.12rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--texto);
+      padding: 0.9rem 1.2rem;
+      border-top: 1px solid rgba(230, 0, 126, 0.45);
+      border-bottom: 1px solid rgba(230, 0, 126, 0.45);
+    }
+
+    .modal-deidad-nombre-grande {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--texto);
+      margin: 0 0 0.25rem;
+    }
+
+    .modal-deidad-advocacion-grande {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 1.5rem;
     }
 
     /* =========================================================
@@ -680,6 +814,10 @@
 
       .pergamino-obsidiana {
         padding: 2.2rem 1.2rem 1.8rem;
+      }
+
+      .modal-deidad-figura-grande img {
+        max-height: 210px;
       }
     }
   </style>
@@ -739,12 +877,21 @@
     </div>
   </main>
 
-  <!-- 4. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
+  <!-- 4. VISOR AMPLIADO GIRATORIO 3D -->
   <div class="visor-manuscrito-overlay" id="visor-manuscrito" role="dialog" aria-modal="true" aria-labelledby="manuscrito-titulo">
-    <article class="pergamino-obsidiana">
-      <button type="button" class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
-      <div id="manuscrito-contenido"></div>
-    </article>
+    <div class="visor-escena-modal" id="visor-escena-modal">
+      <!-- CARA FRONTAL DEL VISOR: OBRA AMPLIADA + LECTURA CON SCROLL -->
+      <article class="pergamino-obsidiana pergamino-frente">
+        <button type="button" class="btn-cerrar-manuscrito btn-cerrar-modal" title="Cerrar lámina">&times;</button>
+        <div id="manuscrito-contenido"></div>
+      </article>
+
+      <!-- CARA TRASERA DEL VISOR: DEIDAD EN GRANDE CON HALO ROSADO + AUGURIO + NOMBRE DEBAJO -->
+      <article class="pergamino-obsidiana pergamino-reverso">
+        <button type="button" class="btn-cerrar-manuscrito btn-cerrar-modal" title="Cerrar lámina">&times;</button>
+        <div id="manuscrito-reverso-contenido"></div>
+      </article>
+    </div>
   </div>
 
   <!-- PIE DE PÁGINA -->
@@ -775,8 +922,8 @@
         fechaTexto: "Diciembre de 2026",
         deidadNombre: "Tezcatlipoca",
         deidadAdvocacion: "Espejo Humeante · Memoria y Nocturnidad",
-        deidadImagenPng: "", // Opcional: ruta a PNG de la deidad
-        deidadGlifo: "鏡",
+        deidadImagenPng: "img/tezcatlipoca.png", // PNG transparente de la deidad (sin recuadro, con halo rosado)
+        deidadGlifo: "I",
         deidadMensaje: "“En el humo de la obsidiana no se busca el rostro propio, sino aquello que la sombra aún no se atreve a nombrar.”",
         textoHtml: `
           <p>Primer párrafo del manifiesto o ensayo. La primera letra se decora automáticamente como capitular de códice.</p>
@@ -787,41 +934,47 @@
       */
     ];
 
-    // Deidades mexicas para los 6 folios de reserva (3 iniciales + 3 al desplegar el códice)
+    // Deidades mexicas para los 6 folios de reserva (Folio I ya usa img/tezcatlipoca.png)
     const deidadesReserva = [
       {
         nombre: "Tezcatlipoca",
         advocacion: "Espejo Humeante · Rumbo del Norte",
+        imagenPng: "img/tezcatlipoca.png",
         glifo: "I",
         mensaje: "“El biombo aguarda la primera huella: todo trazo comienza en la oscuridad de la obsidiana pulida.”"
       },
       {
         nombre: "Quetzalcóatl",
         advocacion: "Serpiente Emplumada · Aliento y Palabra",
+        imagenPng: "",
         glifo: "II",
         mensaje: "“Donde el cuerpo se detiene a escuchar, la palabra encuentra su forma como pluma sobre el viento.”"
       },
       {
         nombre: "Coatlicue",
         advocacion: "Falda de Serpientes · Memoria de la Tierra",
+        imagenPng: "",
         glifo: "III",
         mensaje: "“Toda raíz sostiene lo que aún no nace; este folio espera la voz de quienes habitarán el territorio.”"
       },
       {
         nombre: "Mictlantecuhtli",
         advocacion: "Señor del Mictlán · Descenso y Transformación",
+        imagenPng: "",
         glifo: "IV",
         mensaje: "“Cruzar el umbral de la ceniza permite que cada gesto regrese convertido en semilla viva.”"
       },
       {
         nombre: "Xipe Tótec",
         advocacion: "Nuestro Señor el Desollado · Piel Nueva y Oriente",
+        imagenPng: "",
         glifo: "V",
         mensaje: "“Desprenderse de la corteza antigua abre espacio para la creación que late debajo.”"
       },
       {
         nombre: "Toci",
         advocacion: "Nuestra Abuela · Corazón de la Tierra y Tejido",
+        imagenPng: "",
         glifo: "VI",
         mensaje: "“Cada hilo urdido en comunidad guarda el pulso de quienes caminaron antes.”"
       }
@@ -830,8 +983,9 @@
     const gridFolios = document.getElementById('grid-folios');
     const medidorFechas = document.getElementById('medidor-fechas');
     const visorOverlay = document.getElementById('visor-manuscrito');
+    const visorEscenaModal = document.getElementById('visor-escena-modal');
     const manuscritoContenido = document.getElementById('manuscrito-contenido');
-    const btnCerrar = document.getElementById('btn-cerrar-manuscrito');
+    const manuscritoReversoContenido = document.getElementById('manuscrito-reverso-contenido');
     const btnDesatar = document.getElementById('btn-desatar');
 
     let filtroAnioActivo = 'todos';
@@ -874,6 +1028,21 @@
       });
     }
 
+    // Helper para pintar la figura de la deidad libre con halo (PNG o glifo)
+    function renderFiguraDeidadTarjeta(imagenPng, nombre, glifo) {
+      if (imagenPng) {
+        return `<img src="${imagenPng}" alt="${nombre}">`;
+      }
+      return `<span class="reverso-deidad-glifo">${glifo || '&#9670;'}</span>`;
+    }
+
+    function renderFiguraDeidadModal(imagenPng, nombre, glifo) {
+      if (imagenPng) {
+        return `<img src="${imagenPng}" alt="${nombre}">`;
+      }
+      return `<span class="modal-deidad-glifo-grande">${glifo || '&#9670;'}</span>`;
+    }
+
     // 3. Renderizar las láminas en 3D
     function renderizarBiombo() {
       gridFolios.innerHTML = '';
@@ -888,13 +1057,10 @@
         }
         escena.dataset.anio = String(item.anio);
 
-        const visualDeidad = item.deidadImagenPng
-          ? `<img src="${item.deidadImagenPng}" alt="${item.deidadNombre}">`
-          : `<span class="reverso-deidad-glifo">${item.deidadGlifo || '&#9670;'}</span>`;
+        const visualDeidad = renderFiguraDeidadTarjeta(item.deidadImagenPng, item.deidadNombre, item.deidadGlifo);
 
         escena.innerHTML = `
           <div class="folio-tarjeta-3d">
-            <!-- ANVERSO: TOCAR LA LÁMINA LA AGRANDA / BOTÓN INFERIOR INVOCA DEIDAD -->
             <div class="folio-cara folio-cara-frente">
               <img class="folio-lamina-img" src="${item.imagenPng}" alt="${item.titulo}">
               <div class="folio-cuadro-superior">
@@ -910,11 +1076,10 @@
               </div>
             </div>
 
-            <!-- REVERSO: DEIDAD MEXICA + BOTÓN PARA VOLVER AL FRENTE -->
             <div class="folio-cara folio-cara-reverso">
               <div class="reverso-sello-deidad">Deidad Regente · Folio ${numeroFolio}</div>
               <div class="reverso-cabecera-deidad">
-                <div class="reverso-deidad-marco">${visualDeidad}</div>
+                <div class="reverso-deidad-figura">${visualDeidad}</div>
                 <h4 class="reverso-deidad-nombre">${item.deidadNombre}</h4>
                 <div class="reverso-deidad-advocacion">${item.deidadAdvocacion}</div>
               </div>
@@ -926,13 +1091,11 @@
           </div>
         `;
 
-        // Tocar la lámina frontal la agranda en el modal
         escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
           if (e.target.closest('.btn-voltear')) return;
           abrirManuscrito(item, numeroFolio);
         });
 
-        // Tocar los botones de volteo gira la tarjeta ida y vuelta
         escena.querySelectorAll('.btn-voltear').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -943,7 +1106,7 @@
         gridFolios.appendChild(escena);
       });
 
-      // Completa siempre hasta 6 folios (3 iniciales + 3 al desplegar el códice)
+      // Completa hasta 6 folios (3 visibles + 3 al desplegar el códice)
       const totalObjetivo = Math.max(6, Math.ceil(totalPublicados / 3) * 3);
       const faltantes = Math.max(0, totalObjetivo - totalPublicados);
       const romanos = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
@@ -958,6 +1121,8 @@
           escena.classList.add('folio-extra', 'oculto');
         }
         escena.dataset.anio = 'todos';
+
+        const visualDeidad = renderFiguraDeidadTarjeta(deidad.imagenPng, deidad.nombre, deidad.glifo);
 
         escena.innerHTML = `
           <div class="folio-tarjeta-3d">
@@ -979,9 +1144,7 @@
             <div class="folio-cara folio-cara-reverso">
               <div class="reverso-sello-deidad">Augurio del Códice · Folio ${numRoman}</div>
               <div class="reverso-cabecera-deidad">
-                <div class="reverso-deidad-marco">
-                  <span class="reverso-deidad-glifo">${deidad.glifo}</span>
-                </div>
+                <div class="reverso-deidad-figura">${visualDeidad}</div>
                 <h4 class="reverso-deidad-nombre">${deidad.nombre}</h4>
                 <div class="reverso-deidad-advocacion">${deidad.advocacion}</div>
               </div>
@@ -993,13 +1156,11 @@
           </div>
         `;
 
-        // Tocar la lámina frontal la agranda en el visor
         escena.querySelector('.folio-cara-frente').addEventListener('click', (e) => {
           if (e.target.closest('.btn-voltear')) return;
           abrirReservaAmpliada(numRoman, deidad);
         });
 
-        // Tocar el botón gira la carta ida y vuelta
         escena.querySelectorAll('.btn-voltear').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1030,7 +1191,6 @@
       laminas.forEach(lamina => observer.observe(lamina));
     }
 
-    // Botón "Desplegar Códice": revela los demás folios de la cuadrícula
     btnDesatar.addEventListener('click', () => {
       codiceDesatado = !codiceDesatado;
       const foliosExtra = document.querySelectorAll('.folio-extra');
@@ -1069,10 +1229,32 @@
       });
     }
 
-    // 6. Visor de Manuscrito ampliado (para láminas publicadas)
+    // 6. Construye el reverso giratorio del visor ampliado (Deidad libre con halo + augurio + nombre debajo)
+    function construirReversoModal(etiquetaFolio, deidadNombre, deidadAdvocacion, deidadImagenPng, deidadGlifo, deidadMensaje) {
+      const figuraGrande = renderFiguraDeidadModal(deidadImagenPng, deidadNombre, deidadGlifo);
+      manuscritoReversoContenido.innerHTML = `
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#c27aff; margin-bottom:0.4rem;">
+          Deidad Regente · ${etiquetaFolio}
+        </div>
+        <div class="modal-deidad-figura-grande">${figuraGrande}</div>
+        <p class="modal-deidad-augurio">${deidadMensaje}</p>
+        <h3 class="modal-deidad-nombre-grande">${deidadNombre}</h3>
+        <div class="modal-deidad-advocacion-grande">${deidadAdvocacion}</div>
+        <button type="button" class="btn-girar-modal" id="btn-modal-volver-frente">&olarr; Volver a la lámina</button>
+      `;
+
+      document.getElementById('btn-modal-volver-frente').addEventListener('click', () => {
+        visorEscenaModal.classList.remove('girado');
+        visorOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Visor de Manuscrito ampliado (láminas publicadas)
     function abrirManuscrito(item, numeroFolio) {
+      visorEscenaModal.classList.remove('girado');
+
       manuscritoContenido.innerHTML = `
-        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.35rem;">
           Folio ${numeroFolio} · ${item.ejeEtiqueta} · ${item.fechaTexto}
         </div>
         <h2 class="manuscrito-titulo" id="manuscrito-titulo">${item.titulo}</h2>
@@ -1083,40 +1265,82 @@
         <div class="manuscrito-cuerpo">
           ${item.textoHtml || ''}
         </div>
+        <div class="manuscrito-pie-girar">
+          <button type="button" class="btn-girar-modal" id="btn-modal-invocar">Invocar deidad regente &orarr;</button>
+        </div>
       `;
+
+      construirReversoModal(
+        `Folio ${numeroFolio}`,
+        item.deidadNombre,
+        item.deidadAdvocacion,
+        item.deidadImagenPng,
+        item.deidadGlifo,
+        item.deidadMensaje
+      );
+
+      document.getElementById('btn-modal-invocar').addEventListener('click', () => {
+        visorEscenaModal.classList.add('girado');
+        visorOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
       visorOverlay.classList.add('abierto');
+      visorOverlay.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
     // Visor ampliado para láminas de reserva
     function abrirReservaAmpliada(numRoman, deidad) {
+      visorEscenaModal.classList.remove('girado');
+
       manuscritoContenido.innerHTML = `
-        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.4rem;">
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--acento); margin-bottom:0.35rem;">
           Folio ${numRoman} · Formato 1:1 PNG · Amoxtli
         </div>
         <h2 class="manuscrito-titulo" id="manuscrito-titulo">Lámina en preparación</h2>
         <div class="manuscrito-tlacuilo">Deidad regente del folio: ${deidad.nombre} · ${deidad.advocacion}</div>
         <div class="manuscrito-reserva-ampliada">
-          <div class="reserva-rombo" style="width:58px; height:58px; margin-bottom:1.1rem;"><span style="font-size:1.35rem;">${numRoman}</span></div>
-          <p style="font-size:0.98rem; color:var(--texto-suave); max-width:320px;">Este espacio del códice aguarda la próxima lámina cuadrada (1:1 PNG) y manifiesto del archivo.</p>
+          <div class="reserva-rombo" style="width:64px; height:64px; margin-bottom:1.2rem;"><span style="font-size:1.45rem;">${numRoman}</span></div>
+          <p style="font-size:1rem; color:var(--texto-suave); max-width:340px;">Este espacio del códice aguarda la próxima lámina cuadrada (1:1 PNG) y manifiesto del archivo.</p>
         </div>
-        <div class="manuscrito-cuerpo">
-          <blockquote>${deidad.mensaje}</blockquote>
+        <div class="manuscrito-pie-girar">
+          <button type="button" class="btn-girar-modal" id="btn-modal-invocar">Invocar a ${deidad.nombre} &orarr;</button>
         </div>
       `;
+
+      construirReversoModal(
+        `Folio ${numRoman}`,
+        deidad.nombre,
+        deidad.advocacion,
+        deidad.imagenPng,
+        deidad.glifo,
+        deidad.mensaje
+      );
+
+      document.getElementById('btn-modal-invocar').addEventListener('click', () => {
+        visorEscenaModal.classList.add('girado');
+        visorOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
       visorOverlay.classList.add('abierto');
+      visorOverlay.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
     function cerrarManuscrito() {
       visorOverlay.classList.remove('abierto');
+      visorEscenaModal.classList.remove('girado');
       document.body.style.overflow = '';
     }
 
-    btnCerrar.addEventListener('click', cerrarManuscrito);
+    document.querySelectorAll('.btn-cerrar-modal').forEach(btn => {
+      btn.addEventListener('click', cerrarManuscrito);
+    });
+
     visorOverlay.addEventListener('click', (e) => {
       if (e.target === visorOverlay) cerrarManuscrito();
     });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && visorOverlay.classList.contains('abierto')) cerrarManuscrito();
     });
