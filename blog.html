@@ -42,7 +42,7 @@
     .cabecera-tlacuilolli {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0.4rem 5% 0.8rem;
+      padding: 2.2rem 5% 0.8rem;
       text-align: center;
     }
 
@@ -52,7 +52,7 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--acento);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
     .cabecera-tlacuilolli h1 {
@@ -130,7 +130,7 @@
     }
 
     /* =========================================================
-       3. TAPA DEL CÓDICE (SE DESATA AL HACER CLIC O SCROLL)
+       3. TAPA DEL CÓDICE (DESPLIEGA LOS SIGUIENTES 3 FOLIOS)
        ========================================================= */
     .tapa-codice-wrapper {
       max-width: 1120px;
@@ -156,6 +156,8 @@
       display: flex;
       align-items: center;
       gap: 1.1rem;
+      flex: 1;
+      min-width: 260px;
     }
 
     .nudo-ritual {
@@ -198,7 +200,7 @@
       background: rgba(230, 0, 126, 0.18);
       border: 1.5px solid var(--acento);
       color: var(--texto);
-      padding: 0.65rem 1.25rem;
+      padding: 0.65rem 1.35rem;
       font-family: 'Lato', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
@@ -262,6 +264,7 @@
       transform-origin: top center;
       transform: rotateX(-58deg) translateY(24px);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      cursor: pointer;
     }
 
     .folio-escena-3d.desplegado {
@@ -270,7 +273,7 @@
     }
 
     .folio-escena-3d.oculto {
-      display: none;
+      display: none !important;
     }
 
     .folio-tarjeta-3d {
@@ -278,6 +281,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.8s cubic-bezier(0.34, 1.36, 0.64, 1);
     }
 
@@ -300,6 +304,30 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    /* Control de clics entre frente y reverso al girar */
+    .folio-cara-frente {
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .folio-escena-3d.volteado .folio-cara-frente {
+      pointer-events: none;
+    }
+
+    .folio-cara-reverso {
+      transform: rotateY(180deg);
+      z-index: 1;
+      pointer-events: none;
+      padding: 1.25rem 1.2rem;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(230, 0, 126, 0.18) 0%, rgba(13, 15, 18, 0.98) 75%);
+    }
+
+    .folio-escena-3d.volteado .folio-cara-reverso {
+      z-index: 3;
+      pointer-events: auto;
     }
 
     /* Cara Frontal */
@@ -379,6 +407,8 @@
     .folio-acciones {
       display: flex;
       gap: 0.45rem;
+      position: relative;
+      z-index: 5;
     }
 
     .btn-folio-accion {
@@ -386,7 +416,7 @@
       background: rgba(13, 15, 18, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: var(--texto);
-      padding: 0.42rem 0.55rem;
+      padding: 0.46rem 0.55rem;
       font-family: 'Lato', sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
@@ -406,15 +436,7 @@
       border-color: var(--acento);
     }
 
-    /* Cara Trasera (Reverso con Deidad Mexica y Mensaje) */
-    .folio-cara-reverso {
-      transform: rotateY(180deg);
-      padding: 1.25rem 1.2rem;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, rgba(230, 0, 126, 0.18) 0%, rgba(13, 15, 18, 0.98) 75%);
-    }
-
+    /* Elementos de la cara trasera */
     .reverso-sello-deidad {
       font-size: 0.62rem;
       font-weight: 700;
@@ -671,7 +693,7 @@
       }
 
       .cabecera-tlacuilolli {
-        padding: 0.8rem 5% 0.6rem;
+        padding: 1rem 5% 0.6rem;
       }
 
       .tapa-codice {
@@ -720,7 +742,7 @@
   <section class="cabecera-tlacuilolli">
     <p class="etiqueta-superior">Tlacuilolli · Códice Digital y Revista Editorial</p>
     <h1>Amoxtli</h1>
-    <p>Biombo editorial de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Voltea cada folio para descubrir la deidad regente y su mensaje.</p>
+    <p>Códice de Zorros y Nahuales. Láminas cuadradas con manifiestos artísticos, obra gráfica y escritura crítica. Voltea cada folio para descubrir la deidad regente y su mensaje.</p>
   </section>
 
   <!-- 2. MEDIDOR CRONOLÓGICO DE AÑOS -->
@@ -731,7 +753,7 @@
     </div>
   </div>
 
-  <!-- 3. TAPA DEL CÓDICE (ATADURA CEREMONIAL) -->
+  <!-- 3. TAPA DEL CÓDICE (DESPLIEGA LOS SIGUIENTES 3 FOLIOS) -->
   <div class="tapa-codice-wrapper">
     <div class="tapa-codice" id="tapa-codice">
       <div class="tapa-codice-info">
@@ -741,9 +763,8 @@
           <p>Espacio abierto para artistas, performers y escritores invitados. Cada nueva publicación aparece automáticamente al inicio del códice.</p>
         </div>
       </div>
-      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-        <button class="btn-desatar" id="btn-desatar">Desatar el Códice &darr;</button>
-        <a href="index.html#contacto" class="btn-desatar" style="text-decoration:none;">Proponer Lámina &rarr;</a>
+      <div>
+        <button type="button" class="btn-desatar" id="btn-desatar">Desatar el Códice &darr;</button>
       </div>
     </div>
   </div>
@@ -760,7 +781,7 @@
   <!-- 5. VISOR DE LECTURA TIPO MANUSCRITO DE OBSIDIANA -->
   <div class="visor-manuscrito-overlay" id="visor-manuscrito" role="dialog" aria-modal="true" aria-labelledby="manuscrito-titulo">
     <article class="pergamino-obsidiana">
-      <button class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
+      <button type="button" class="btn-cerrar-manuscrito" id="btn-cerrar-manuscrito" title="Cerrar lámina">&times;</button>
       <div id="manuscrito-contenido"></div>
     </article>
   </div>
@@ -806,7 +827,7 @@
       */
     ];
 
-    // Deidades mexicas por defecto para el reverso de las láminas en espera
+    // Deidades mexicas para los 6 folios de reserva (3 visibles + 3 al desatar el códice)
     const deidadesReserva = [
       {
         nombre: "Tezcatlipoca",
@@ -825,6 +846,24 @@
         advocacion: "Falda de Serpientes · Memoria de la Tierra",
         glifo: "III",
         mensaje: "“Toda raíz sostiene lo que aún no nace; este folio espera la voz de quienes habitarán el territorio.”"
+      },
+      {
+        nombre: "Mictlantecuhtli",
+        advocacion: "Señor del Mictlán · Descenso y Transformación",
+        glifo: "IV",
+        mensaje: "“Cruzar el umbral de la ceniza permite que cada gesto regrese convertido en semilla viva.”"
+      },
+      {
+        nombre: "Xipe Tótec",
+        advocacion: "Nuestro Señor el Desollado · Piel Nueva y Oriente",
+        glifo: "V",
+        mensaje: "“Desprenderse de la corteza antigua abre espacio para la creación que late debajo.”"
+      },
+      {
+        nombre: "Toci",
+        advocacion: "Nuestra Abuela · Corazón de la Tierra y Tejido",
+        glifo: "VI",
+        mensaje: "“Cada hilo urdido en comunidad guarda el pulso de quienes caminaron antes.”"
       }
     ];
 
@@ -833,8 +872,10 @@
     const visorOverlay = document.getElementById('visor-manuscrito');
     const manuscritoContenido = document.getElementById('manuscrito-contenido');
     const btnCerrar = document.getElementById('btn-cerrar-manuscrito');
+    const btnDesatar = document.getElementById('btn-desatar');
 
     let filtroAnioActivo = 'todos';
+    let codiceDesatado = false;
 
     // 1. Ordenar automáticamente: lo más reciente primero
     const foliosOrdenados = [...foliosAmoxtli].sort((a, b) => {
@@ -848,6 +889,7 @@
       const todosLosAnios = Array.from(new Set([...aniosDetectados, ...aniosBase])).sort((a, b) => b - a);
 
       const btnTodos = document.createElement('button');
+      btnTodos.type = 'button';
       btnTodos.className = 'btn-anio activo';
       btnTodos.dataset.anio = 'todos';
       btnTodos.textContent = 'Todos';
@@ -855,6 +897,7 @@
 
       todosLosAnios.forEach(anio => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'btn-anio';
         btn.dataset.anio = anio;
         btn.textContent = anio;
@@ -871,7 +914,7 @@
       });
     }
 
-    // 3. Renderizar las láminas en 3D (Anverso = Publicación / Reverso = Deidad Mexica)
+    // 3. Renderizar las láminas en 3D (3 iniciales + 3 extra al desatar el códice)
     function renderizarBiombo() {
       gridFolios.innerHTML = '';
       const totalPublicados = foliosOrdenados.length;
@@ -880,6 +923,9 @@
         const numeroFolio = totalPublicados - index;
         const escena = document.createElement('div');
         escena.className = 'folio-escena-3d';
+        if (index >= 3) {
+          escena.classList.add('folio-extra', 'oculto');
+        }
         escena.dataset.anio = String(item.anio);
 
         const visualDeidad = item.deidadImagenPng
@@ -914,17 +960,16 @@
               <p class="reverso-mensaje">${item.deidadMensaje}</p>
               <div class="folio-acciones" style="margin-top:0.65rem;">
                 <button type="button" class="btn-folio-accion primario btn-abrir-texto">Abrir manuscrito</button>
-                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver</button>
+                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver al frente</button>
               </div>
             </div>
           </div>
         `;
 
-        escena.querySelectorAll('.btn-voltear').forEach(b => {
-          b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            escena.classList.toggle('volteado');
-          });
+        // Permite voltear al tocar la tarjeta o los botones de volteo
+        escena.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-abrir-texto')) return;
+          escena.classList.toggle('volteado');
         });
 
         escena.querySelectorAll('.btn-abrir-texto').forEach(b => {
@@ -937,12 +982,20 @@
         gridFolios.appendChild(escena);
       });
 
-      const faltantes = Math.max(0, 3 - totalPublicados);
+      // Completa siempre hasta 6 folios (3 visibles al inicio + 3 extra al desatar el códice)
+      const totalObjetivo = Math.max(6, Math.ceil(totalPublicados / 3) * 3);
+      const faltantes = Math.max(0, totalObjetivo - totalPublicados);
+      const romanos = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
       for (let i = 0; i < faltantes; i++) {
+        const posicionGlobal = totalPublicados + i;
         const deidad = deidadesReserva[i % deidadesReserva.length];
-        const numRoman = ["I", "II", "III"][i] || "IV";
+        const numRoman = romanos[i] || String(i + 1);
         const escena = document.createElement('div');
         escena.className = 'folio-escena-3d es-placeholder';
+        if (posicionGlobal >= 3) {
+          escena.classList.add('folio-extra', 'oculto');
+        }
         escena.dataset.anio = 'todos';
 
         escena.innerHTML = `
@@ -973,14 +1026,15 @@
               </div>
               <p class="reverso-mensaje">${deidad.mensaje}</p>
               <div class="folio-acciones" style="margin-top:0.65rem;">
-                <button type="button" class="btn-folio-accion btn-voltear">&olarr; Volver al frente</button>
+                <button type="button" class="btn-folio-accion primario btn-voltear">&olarr; Volver al frente</button>
               </div>
             </div>
           </div>
         `;
 
-        escena.querySelectorAll('.btn-voltear').forEach(b => {
-          b.addEventListener('click', () => escena.classList.toggle('volteado'));
+        // Volteo bidireccional al tocar cualquier parte del folio o su botón
+        escena.addEventListener('click', () => {
+          escena.classList.toggle('volteado');
         });
 
         gridFolios.appendChild(escena);
@@ -991,7 +1045,7 @@
 
     // 4. Despliegue progresivo tipo biombo al hacer scroll
     function activarObservadorScroll() {
-      const laminas = document.querySelectorAll('.folio-escena-3d');
+      const laminas = document.querySelectorAll('.folio-escena-3d:not(.oculto)');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
@@ -1006,22 +1060,42 @@
       laminas.forEach(lamina => observer.observe(lamina));
     }
 
-    document.getElementById('btn-desatar').addEventListener('click', () => {
-      document.querySelectorAll('.folio-escena-3d').forEach((lamina, idx) => {
-        setTimeout(() => lamina.classList.add('desplegado'), idx * 110);
-      });
-      document.getElementById('biombo-codice').scrollIntoView({ behavior: 'smooth' });
+    // Botón "Desatar el Códice": despliega los 3 folios siguientes (IV, V, VI) o los pliega
+    btnDesatar.addEventListener('click', () => {
+      codiceDesatado = !codiceDesatado;
+      const foliosExtra = document.querySelectorAll('.folio-extra');
+
+      if (codiceDesatado) {
+        foliosExtra.forEach((lamina, idx) => {
+          lamina.classList.remove('oculto');
+          setTimeout(() => lamina.classList.add('desplegado'), 80 + idx * 130);
+        });
+        btnDesatar.innerHTML = 'Plegar Folios Extra &uarr;';
+        document.getElementById('biombo-codice').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        foliosExtra.forEach(lamina => {
+          lamina.classList.remove('desplegado', 'volteado');
+          lamina.classList.add('oculto');
+        });
+        btnDesatar.innerHTML = 'Desatar el Códice &darr;';
+      }
     });
 
     // 5. Filtrado por Año
     function aplicarFiltros() {
       document.querySelectorAll('.folio-escena-3d').forEach(card => {
+        if (card.classList.contains('folio-extra') && !codiceDesatado) {
+          card.classList.add('oculto');
+          return;
+        }
         if (card.classList.contains('es-placeholder')) {
           card.classList.toggle('oculto', filtroAnioActivo !== 'todos');
+          if (filtroAnioActivo === 'todos') card.classList.add('desplegado');
           return;
         }
         const coincideAnio = (filtroAnioActivo === 'todos' || card.dataset.anio === filtroAnioActivo);
         card.classList.toggle('oculto', !coincideAnio);
+        if (coincideAnio) card.classList.add('desplegado');
       });
     }
 
