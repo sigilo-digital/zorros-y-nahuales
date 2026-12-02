@@ -4,15 +4,224 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zorros y Nahuales</title>
-<link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    /* =========================================================
+       ORÁCULO DEL ESPEJO DE OBSIDIANA (AXCAN · INDICADOR VIVO)
+       ========================================================= */
+    .oraculo-axcan-wrapper {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    body.modal-abierto .oraculo-axcan-wrapper,
+    .oraculo-axcan-wrapper.oculto-usuario {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .oraculo-axcan-enlace {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--texto);
+      padding: 0.35rem 0.45rem 0.35rem 0.9rem;
+      background: rgba(6, 7, 10, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      transition: all 0.3s ease;
+    }
+
+    /* En estado en reposo (sin evento): oculta la etiqueta hasta pasar el mouse */
+    .oraculo-axcan-wrapper:not(.esta-activo) .oraculo-axcan-enlace {
+      padding: 0;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .oraculo-axcan-etiqueta {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.15;
+    }
+
+    .oraculo-axcan-wrapper:not(.esta-activo) .oraculo-axcan-etiqueta {
+      display: none;
+    }
+
+    .oraculo-axcan-wrapper:not(.esta-activo) .oraculo-axcan-enlace:hover {
+      padding: 0.35rem 0.45rem 0.35rem 0.9rem;
+      background: rgba(6, 7, 10, 0.92);
+      border-color: rgba(194, 122, 255, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .oraculo-axcan-wrapper:not(.esta-activo) .oraculo-axcan-enlace:hover .oraculo-axcan-etiqueta {
+      display: flex;
+    }
+
+    .oraculo-estado-kicker {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c27aff;
+    }
+
+    .oraculo-axcan-wrapper.esta-activo .oraculo-estado-kicker {
+      color: var(--acento);
+    }
+
+    .oraculo-estado-texto {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--texto);
+    }
+
+    /* Disco físico de Obsidiana */
+    .oraculo-disco {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      background: radial-gradient(circle at 36% 30%, #222634 0%, #07080b 62%, #020203 100%);
+      border: 1.5px solid rgba(194, 122, 255, 0.42);
+      box-shadow:
+        inset 0 0 14px rgba(0, 0, 0, 0.98),
+        inset -4px -5px 10px rgba(194, 122, 255, 0.14),
+        0 8px 22px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .oraculo-disco::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(194, 122, 255, 0.3);
+    }
+
+    .oraculo-disco span {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .oraculo-axcan-enlace:hover .oraculo-disco {
+      transform: scale(1.06);
+      border-color: var(--acento);
+    }
+
+    /* Estado ACTIVO (Evento o Convocatoria en curso) */
+    .oraculo-axcan-wrapper.esta-activo .oraculo-axcan-enlace {
+      border-color: rgba(230, 0, 126, 0.75);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.95), 0 0 24px rgba(230, 0, 126, 0.28);
+    }
+
+    .oraculo-axcan-wrapper.esta-activo .oraculo-disco {
+      border-color: var(--acento);
+      animation: latidoOraculoAxcan 2.8s ease-in-out infinite;
+    }
+
+    .oraculo-axcan-wrapper.esta-activo .oraculo-disco span {
+      color: var(--texto);
+      text-shadow: 0 0 10px rgba(230, 0, 126, 0.95);
+    }
+
+    @keyframes latidoOraculoAxcan {
+      0%, 100% {
+        box-shadow:
+          inset 0 0 14px rgba(0, 0, 0, 0.98),
+          0 0 14px rgba(230, 0, 126, 0.45);
+      }
+      50% {
+        box-shadow:
+          inset 0 0 14px rgba(0, 0, 0, 0.98),
+          0 0 28px rgba(230, 0, 126, 0.9),
+          0 0 8px rgba(194, 122, 255, 0.6);
+      }
+    }
+
+    /* Botón minúsculo para ocultar el medallón si el usuario lo desea */
+    .btn-ocultar-oraculo {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0d0f12;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--texto-suave);
+      font-size: 0.75rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .oraculo-axcan-wrapper:hover .btn-ocultar-oraculo,
+    .oraculo-axcan-wrapper.esta-activo .btn-ocultar-oraculo {
+      opacity: 0.85;
+    }
+
+    .btn-ocultar-oraculo:hover {
+      background: var(--acento);
+      border-color: var(--acento);
+      color: var(--texto);
+      opacity: 1;
+    }
+
+    @media (max-width: 860px) {
+      .oraculo-axcan-wrapper {
+        bottom: 1rem;
+        right: 1rem;
+      }
+
+      .oraculo-disco {
+        width: 50px;
+        height: 50px;
+      }
+
+      .oraculo-estado-texto {
+        font-size: 0.86rem;
+      }
+
+      .btn-ocultar-oraculo {
+        opacity: 0.75;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <!-- BOTONES CUADRADOS ROSAS CENTRADOS ARRIBA -->
   <div class="barra-superior">
     <nav>
-  
       <a href="trayectoria.html" class="btn-nav">
         <span class="nav-principal">Ohtli</span>
         <span class="nav-sub">Trayectoria</span>
@@ -30,6 +239,20 @@
         <span class="nav-sub">Registro</span>
       </a>
     </nav>
+  </div>
+
+  <!-- ORÁCULO DEL ESPEJO DE OBSIDIANA (INDICADOR DE AXCAN) -->
+  <div class="oraculo-axcan-wrapper" id="oraculo-axcan">
+    <button type="button" class="btn-ocultar-oraculo" id="btn-ocultar-oraculo" title="Ocultar indicador" aria-label="Ocultar espejo">&times;</button>
+    <a href="eventos.html" class="oraculo-axcan-enlace" aria-label="Ir a Axcan · Eventos">
+      <div class="oraculo-axcan-etiqueta">
+        <span class="oraculo-estado-kicker" id="oraculo-kicker">Espejo en reposo</span>
+        <span class="oraculo-estado-texto" id="oraculo-texto">Axcan · Sin señal</span>
+      </div>
+      <div class="oraculo-disco">
+        <span>Axcan</span>
+      </div>
+    </a>
   </div>
 
   <!-- ALTAR DE LOS 20 GLIFOS DEL TONALPOHUALLI -->
@@ -200,7 +423,7 @@
     </section>
   </main>
 
- <!-- BUZÓN DE VINCULACIÓN Y GESTIÓN -->
+  <!-- BUZÓN DE VINCULACIÓN Y GESTIÓN -->
   <section class="buzon-vinculacion" id="contacto-directo">
     <div class="buzon-cabecera">
       <p class="etiqueta-superior">Programación · Alianzas · Convocatorias</p>
@@ -259,8 +482,37 @@
     </div>
   </footer>
 
-  <!-- DATOS DE CADA PERFORMER -->
+  <!-- DATOS DE CADA PERFORMER Y ESTADO DEL ESPEJO AXCAN -->
   <script>
+    // =========================================================
+    // INTERRUPTOR DEL ESPEJO DE OBSIDIANA (SINCRONIZADO CON AXCAN)
+    // Pon activo: true cuando enciendas un evento o convocatoria en eventos.html
+    // =========================================================
+    const estadoEspejoInicio = {
+      activo: false,
+      kickerActivo: "Axcan Activo · Señal en curso",
+      textoActivo: "Ver evento / convocatoria ↗"
+    };
+
+    const oraculoWrapper = document.getElementById("oraculo-axcan");
+    const oraculoKicker = document.getElementById("oraculo-kicker");
+    const oraculoTexto = document.getElementById("oraculo-texto");
+    const btnOcultarOraculo = document.getElementById("btn-ocultar-oraculo");
+
+    if (estadoEspejoInicio.activo) {
+      oraculoWrapper.classList.add("esta-activo");
+      oraculoKicker.textContent = estadoEspejoInicio.kickerActivo;
+      oraculoTexto.textContent = estadoEspejoInicio.textoActivo;
+    }
+
+    btnOcultarOraculo.addEventListener("click", (e) => {
+      e.stopPropagation();
+      oraculoWrapper.classList.add("oculto-usuario");
+    });
+
+    // =========================================================
+    // FICHAS DE PERFORMERS DEL TONALPOHUALLI
+    // =========================================================
     const fichasPerformers = {
       p1: {
         nombre: "Lexie Koishiro",
