@@ -1,1 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axcan · El Espejo de Obsidiana | Zorros y Nahuales</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    /* =========================================================
+       ATMÓSFERA NOCTURNA PROFUNDA EXCLUSIVA DE AXCAN
+       ========================================================= */
+    body.pagina-axcan {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(circle at 50% 28%, rgba(230, 0, 126, 0.11) 0%, rgba(124, 58, 237, 0.06) 35%, rgba(5, 6, 8, 0.98) 75%),
+        var(--textura-obsidiana);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
+    header.barra-superior.barra-axcan {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      padding: 1.2rem 1.5rem 0.6rem !important;
+      background: transparent !important;
+      pointer-events: auto !important;
+    }
+
+    /* =========================================================
+       1. CABECERA MÍNIMA DEL PRESENTE VIVO (AXCAN)
+       ========================================================= */
+    .cabecera-axcan {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.5rem 5% 0.6rem;
+      text-align: center;
+    }
+
+    .cabecera-axcan .etiqueta-superior {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 0.35rem;
+    }
+
+    .cabecera-axcan h1 {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+      text-shadow: 0 0 28px rgba(230, 0, 126, 0.35);
+    }
+
+    .cabecera-axcan p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--texto-suave);
+    }
+
+    /* =========================================================
+       2. SANTUARIO DEL ESPEJO DE OBSIDIANA (TEZCATL)
+       ========================================================= */
+    .santuario-espejo {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 1.8rem auto 4.5rem;
+      padding: 0 5%;
+      perspective: 1800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .espejo-escena-3d {
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    .espejo-escena-3d.rotado {
+      transform: rotateY(180deg);
+    }
+
+    /* Superficie física del Espejo de Obsidiana */
+    .espejo-cara {
+      width: 100%;
+      position: relative;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 36%, rgba(194, 122, 255, 0.04) 68%, rgba(255, 255, 255, 0.02) 100%),
+        radial-gradient(circle at 50% 25%, #12141c 0%, #07080b 65%, #030406 100%);
+      border: 1.5px solid rgba(230, 0, 126, 0.65);
+      box-shadow:
+        inset 0 0 0 6px rgba(4, 5, 7, 0.94),
+        inset 0 0 0 7px rgba(194, 122, 255, 0.28),
+        inset 0 0 70px rgba(0, 0, 0, 0.96),
+        0 28px 80px rgba(0, 0, 0, 0.98),
+        0 0 45px rgba(230, 0, 126, 0.14);
+      overflow: hidden;
+    }
+
+    /* Reflejo espectral que sigue el cursor o el toque en la piedra */
+    .espejo-cara::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--reflejo-x, 50%) var(--reflejo-y, 35%),
+        rgba(230, 0, 126, 0.16),
+        rgba(194, 122, 255, 0.07) 42%,
+        transparent 72%
+      );
+      opacity: 0.9;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    /* Veta diagonal sutil de cristal volcánico */
+    .espejo-cara::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -30%;
+      width: 160%;
+      height: 55%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(-18deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .espejo-frente {
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .espejo-escena-3d.rotado .espejo-frente {
+      pointer-events: none;
+    }
+
+    .espejo-reverso {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.6rem 2.2rem;
+    }
+
+    .espejo-escena-3d.rotado .espejo-reverso {
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    /* =========================================================
+       ESTADO A: ESPEJO EN REPOSO (VACÍO CEREMONIAL OSCURO)
+       ========================================================= */
+    .espejo-vacio {
+      position: relative;
+      z-index: 2;
+      min-height: 490px;
+      padding: 3.2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Glifo / Óvalo central del espejo de obsidiana */
+    .tezcatl-emblema {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      margin-bottom: 1.8rem;
+      position: relative;
+      background: radial-gradient(circle at 38% 32%, #1d202b 0%, #06070a 62%, #020203 100%);
+      border: 1.5px solid rgba(230, 0, 126, 0.7);
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, 0.98),
+        inset -6px -8px 18px rgba(194, 122, 255, 0.16),
+        0 0 34px rgba(230, 0, 126, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: respirarObsidiana 5.5s ease-in-out infinite;
+    }
+
+    .tezcatl-emblema::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(194, 122, 255, 0.35);
+    }
+
+    .tezcatl-emblema span {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      text-shadow: 0 0 14px rgba(230, 0, 126, 0.85);
+    }
+
+    @keyframes respirarObsidiana {
+      0%, 100% {
+        box-shadow:
+          inset 0 0 22px rgba(0, 0, 0, 0.98),
+          inset -6px -8px 18px rgba(194, 122, 255, 0.14),
+          0 0 26px rgba(230, 0, 126, 0.2);
+      }
+      50% {
+        box-shadow:
+          inset 0 0 22px rgba(0, 0, 0, 0.98),
+          inset -6px -8px 18px rgba(194, 122, 255, 0.28),
+          0 0 46px rgba(230, 0, 126, 0.42);
+      }
+    }
+
+    .espejo-vacio-estado {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #c27aff;
+      margin-bottom: 0.75rem;
+    }
+
+    .espejo-vacio h2 {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: var(--texto);
+      margin-bottom: 0.9rem;
+    }
+
+    .espejo-vacio p {
+      max-width: 440px;
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--texto-suave);
+      margin-bottom: 1.9rem;
+    }
+
+    .linea-humo {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--acento), transparent);
+      margin: 0 auto 1.6rem;
+    }
+
+    .btn-senal-obsidiana {
+      display: inline-block;
+      background: rgba(230, 0, 126, 0.14);
+      border: 1px solid rgba(230, 0, 126, 0.75);
+      color: var(--texto);
+      padding: 0.72rem 1.55rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-senal-obsidiana:hover {
+      background: var(--acento);
+      border-color: var(--acento);
+      box-shadow: 0 0 24px rgba(230, 0, 126, 0.5);
+    }
+
+    /* =========================================================
+       ESTADO B: ANUNCIO ACTIVO (CARTEL / INFOGRAFÍA + DATOS)
+       ========================================================= */
+    .espejo-activo-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2rem 2.2rem;
+    }
+
+    .axcan-barra-estado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(230, 0, 126, 0.35);
+    }
+
+    .axcan-pulso-vivo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--acento);
+    }
+
+    .axcan-pulso-vivo::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--acento);
+      box-shadow: 0 0 12px var(--acento);
+      animation: latidoActivo 1.8s infinite;
+    }
+
+    @keyframes latidoActivo {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .axcan-fecha-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c27aff;
+    }
+
+    .axcan-cartel-marco {
+      width: 100%;
+      margin: 0 auto 1.45rem;
+      border: 1px solid rgba(230, 0, 126, 0.55);
+      background: #030406;
+      overflow: hidden;
+    }
+
+    .axcan-cartel-marco img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .axcan-titulo {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: var(--texto);
+      margin-bottom: 0.45rem;
+    }
+
+    .axcan-sede {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #c27aff;
+      margin-bottom: 1rem;
+    }
+
+    .axcan-descripcion {
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--texto-suave);
+      margin-bottom: 1.6rem;
+    }
+
+    .axcan-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-axcan {
+      flex: 1 1 210px;
+      text-align: center;
+      padding: 0.82rem 1.3rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1.5px solid var(--acento);
+      color: var(--texto);
+      background: rgba(230, 0, 126, 0.22);
+    }
+
+    .btn-axcan:hover {
+      background: var(--acento);
+      box-shadow: 0 0 22px rgba(230, 0, 126, 0.55);
+    }
+
+    .btn-axcan.secundario {
+      border-color: #c27aff;
+      background: rgba(194, 122, 255, 0.12);
+    }
+
+    .btn-axcan.secundario:hover {
+      background: #c27aff;
+      color: #06070a;
+      box-shadow: 0 0 22px rgba(194, 122, 255, 0.5);
+    }
+
+    /* =========================================================
+       REVERSO DEL ESPEJO: CONVOCATORIA ABIERTA + GOOGLE FORMS
+       ========================================================= */
+    .reverso-convocatoria-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .convocatoria-sello {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c27aff;
+      margin-bottom: 0.6rem;
+    }
+
+    .convocatoria-titulo {
+      font-family: 'Londrina Solid', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: var(--texto);
+      margin-bottom: 0.55rem;
+    }
+
+    .convocatoria-cierre {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acento);
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(230, 0, 126, 0.55);
+      background: rgba(230, 0, 126, 0.1);
+      margin-bottom: 1.25rem;
+    }
+
+    .convocatoria-texto {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--texto-suave);
+      margin-bottom: 1.8rem;
+    }
+
+    .convocatoria-botones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .convocatoria-botones .btn-axcan {
+      width: 100%;
+      max-width: 340px;
+      flex: none;
+    }
+
+    /* =========================================================
+       AJUSTES RESPONSIVOS PARA CELULAR (<= 860PX)
+       ========================================================= */
+    @media (max-width: 860px) {
+      header.barra-superior.barra-axcan {
+        padding: 0.75rem 0.75rem 0.4rem !important;
+      }
+
+      .cabecera-axcan {
+        padding: 1.3rem 5% 0.4rem;
+      }
+
+      .santuario-espejo {
+        margin: 1.3rem auto 3.5rem;
+      }
+
+      .espejo-vacio {
+        min-height: 410px;
+        padding: 2.5rem 1.4rem;
+      }
+
+      .espejo-activo-contenido,
+      .espejo-reverso {
+        padding: 1.6rem 1.25rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body class="pagina-axcan">
+
+  <!-- BARRA SUPERIOR CON BOTONES BILINGÜES -->
+  <header class="barra-superior barra-axcan">
+    <nav>
+      <a href="index.html" class="btn-nav">
+        <span class="nav-principal">Inicio</span>
+      </a>
+      <a href="trayectoria.html" class="btn-nav">
+        <span class="nav-principal">Ohtli</span>
+        <span class="nav-sub">Trayectoria</span>
+      </a>
+      <a href="blog.html" class="btn-nav">
+        <span class="nav-principal">Amoxtli</span>
+        <span class="nav-sub">Bitácora</span>
+      </a>
+      <a href="eventos.html" class="btn-nav">
+        <span class="nav-principal">Axcan</span>
+        <span class="nav-sub">Eventos</span>
+      </a>
+      <a href="tecolotes.html" class="btn-nav">
+        <span class="nav-principal">Tecolotes</span>
+        <span class="nav-sub">Registro</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- 1. CABECERA DEL PRESENTE VIVO -->
+  <section class="cabecera-axcan">
+    <p class="etiqueta-superior">Tezcatl · El Espejo de Obsidiana</p>
+    <h1>Axcan</h1>
+    <p>El umbral del presente. Aquí solo aparece lo que está por ocurrir o las convocatorias abiertas en este instante.</p>
+  </section>
+
+  <!-- 2. EL ESPEJO DE OBSIDIANA (UNA SOLA PUBLICACIÓN ACTIVA O VACÍO CEREMONIAL) -->
+  <main class="santuario-espejo">
+    <div class="espejo-escena-3d" id="espejo-escena">
+      <!-- CARA FRONTAL DEL ESPEJO -->
+      <section class="espejo-cara espejo-frente" id="espejo-frente"></section>
+
+      <!-- CARA TRASERA DEL ESPEJO (SE REVELA AL GIRAR SI HAY CONVOCATORIA) -->
+      <section class="espejo-cara espejo-reverso" id="espejo-reverso"></section>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div>
+      <p><strong>Contacto para programación y gestión:</strong></p>
+      <p>Correo: <a href="mailto:zorrosynahuales@gmail.com">zorrosynahuales@gmail.com</a> · Instagram: <a href="https://www.instagram.com/zorros.y.nahuales/" target="_blank">@zorrosynahuales</a></p>
+    </div>
+    <div>
+      <p>Archivo vivo de Zorros y Nahuales.</p>
+      <p>Axcan · El Presente Vivo.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN DEL ANUNCIO ACTIVO EN AXCAN
+    // - Cambia activo: false -> cuando NO haya evento ni convocatoria (muestra el espejo oscuro).
+    // - Cambia activo: true  -> cuando quieras publicar el cartel/evento del momento.
+    // =========================================================
+    const anuncioAxcan = {
+      activo: false, // Pon true cuando vayas a estrenar evento o abrir convocatoria
+
+      // --- DATOS DEL CARTEL / EVENTO PRINCIPAL (CARA FRONTAL DEL ESPEJO) ---
+      etiquetaEstado: "Próximo Estreno",
+      fechaHora: "Sábado 20 de Febrero · 18:00 hrs",
+      imagenCartel: "img/cartel-axcan.png", // Tu cartel o infografía (PNG o JPG)
+      titulo: "Título del Evento o Activación",
+      sede: "Sede · Rumbo / Alcaldía, CDMX",
+      descripcion: "Descripción breve de la función, encuentro o activación escénica. Entrada libre o indicaciones de acceso.",
+      enlaceEventoTexto: "Reservar lugar / Más info",
+      enlaceEventoUrl: "", // Opcional: link externo del evento (déjalo en "" si no aplica)
+
+      // --- CONVOCATORIA EN EL REVERSO DEL ESPEJO (OPCIONAL) ---
+      tieneConvocatoria: false, // Pon true si además hay convocatoria abierta para girar el espejo
+      convocatoriaTitulo: "Convocatoria Abierta",
+      convocatoriaCierre: "Cierre de recepción: 15 de Febrero",
+      convocatoriaDescripcion: "Buscamos proyectos escénicos, visuales o poéticos para integrarse a la próxima activación en territorio.",
+      googleFormsUrl: "https://forms.gle/tu-enlace-aqui"
+    };
+
+    const espejoEscena = document.getElementById('espejo-escena');
+    const espejoFrente = document.getElementById('espejo-frente');
+    const espejoReverso = document.getElementById('espejo-reverso');
+
+    function renderizarEspejoAxcan() {
+      // MODO 1: SIN EVENTO NI CONVOCATORIA -> VACÍO OSCURO DE OBSIDIANA
+      if (!anuncioAxcan.activo) {
+        espejoFrente.innerHTML = `
+          <div class="espejo-vacio">
+            <div class="tezcatl-emblema">
+              <span>Axcan</span>
+            </div>
+            <div class="espejo-vacio-estado">Espejo en reposo · Sin activación en curso</div>
+            <h2>La obsidiana aguarda la próxima señal</h2>
+            <div class="linea-humo"></div>
+            <p>Por ahora no hay funciones en puerta ni convocatorias abiertas. Cuando un nuevo encuentro o llamado esté por nacer, su reflejo aparecerá aquí. Mientras tanto, puedes recorrer la memoria acumulada en <strong>Ohtli</strong>.</p>
+            <a href="trayectoria.html" class="btn-senal-obsidiana">Explorar Ohtli · Trayectoria</a>
+          </div>
+        `;
+        espejoReverso.style.display = 'none';
+        return;
+      }
+
+      // MODO 2: HAY EVENTO O CONVOCATORIA ACTIVA
+      espejoReverso.style.display = 'flex';
+
+      const botonEnlaceEvento = anuncioAxcan.enlaceEventoUrl
+        ? `<a href="${anuncioAxcan.enlaceEventoUrl}" target="_blank" rel="noopener" class="btn-axcan">${anuncioAxcan.enlaceEventoTexto || 'Ver detalles'}</a>`
+        : '';
+
+      const botonGirarConvocatoria = anuncioAxcan.tieneConvocatoria
+        ? `<button type="button" class="btn-axcan secundario" id="btn-girar-convocatoria">Ver convocatoria abierta &orarr;</button>`
+        : '';
+
+      espejoFrente.innerHTML = `
+        <div class="espejo-activo-contenido">
+          <div class="axcan-barra-estado">
+            <span class="axcan-pulso-vivo">${anuncioAxcan.etiquetaEstado}</span>
+            <span class="axcan-fecha-badge">${anuncioAxcan.fechaHora}</span>
+          </div>
+
+          ${anuncioAxcan.imagenCartel ? `
+            <div class="axcan-cartel-marco">
+              <img src="${anuncioAxcan.imagenCartel}" alt="${anuncioAxcan.titulo}">
+            </div>
+          ` : ''}
+
+          <h2 class="axcan-titulo">${anuncioAxcan.titulo}</h2>
+          <div class="axcan-sede">${anuncioAxcan.sede}</div>
+          <p class="axcan-descripcion">${anuncioAxcan.descripcion}</p>
+
+          ${(botonEnlaceEvento || botonGirarConvocatoria) ? `
+            <div class="axcan-acciones">
+              ${botonEnlaceEvento}
+              ${botonGirarConvocatoria}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      // Construye el reverso del espejo con la convocatoria y enlace a Google Forms
+      if (anuncioAxcan.tieneConvocatoria) {
+        espejoReverso.innerHTML = `
+          <div class="reverso-convocatoria-inner">
+            <div class="convocatoria-sello">Llamado del Espejo · Axcan</div>
+            <h2 class="convocatoria-titulo">${anuncioAxcan.convocatoriaTitulo}</h2>
+            <div class="convocatoria-cierre">${anuncioAxcan.convocatoriaCierre}</div>
+            <p class="convocatoria-texto">${anuncioAxcan.convocatoriaDescripcion}</p>
+            <div class="convocatoria-botones">
+              <a href="${anuncioAxcan.googleFormsUrl}" target="_blank" rel="noopener" class="btn-axcan">Ir al formulario de registro &nearr;</a>
+              <button type="button" class="btn-axcan secundario" id="btn-volver-cartel">&olarr; Volver al cartel</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-girar-convocatoria').addEventListener('click', () => {
+          espejoEscena.classList.add('rotado');
+        });
+
+        document.getElementById('btn-volver-cartel').addEventListener('click', () => {
+          espejoEscena.classList.remove('rotado');
+        });
+      }
+    }
+
+    // Efecto de reflejo vivo sobre la superficie pulida del espejo de obsidiana
+    [espejoFrente, espejoReverso].forEach(cara => {
+      cara.addEventListener('pointermove', (e) => {
+        const rect = cara.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        cara.style.setProperty('--reflejo-x', `${x}%`);
+        cara.style.setProperty('--reflejo-y', `${y}%`);
+      });
+    });
+
+    renderizarEspejoAxcan();
+  </script>
+</body>
+</html>
