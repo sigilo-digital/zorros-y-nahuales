@@ -8,6 +8,26 @@
   <link rel="stylesheet" href="css/estilos.css">
   <style>
     /* =========================================================
+       BOTÓN DE PORTAFOLIO INACTIVO (GRIS · PRÓXIMAMENTE)
+       ========================================================= */
+    .btn-proximamente {
+      display: inline-block;
+      padding: 0.72rem 1.35rem;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      color: rgba(255, 255, 255, 0.42) !important;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: default;
+      pointer-events: none;
+      box-shadow: none !important;
+    }
+
+    /* =========================================================
        ORÁCULO DEL ESPEJO DE OBSIDIANA (AXCAN · INDICADOR VIVO)
        ========================================================= */
     .oraculo-axcan-wrapper {
@@ -529,7 +549,7 @@
         glifo: "img/ocelotl-tecpayollotl.png",
         fotoPerformance: "img/perfosam.png",
         semblanza: "Artista visual, brujo y cofundador de Zorros y Nahuales. Su investigación tematica transita entre temas de clases sociales, la performatividad del género y la decolonialidad.",
-        portafolio: "https://ejemplo-portafolio.com",
+        portafolio: "",
         instagram: "https://www.instagram.com/yollotli_sam/"
       },
       p10: {
@@ -538,7 +558,7 @@
         glifo: "img/cuetzpallin.png",
         fotoPerformance: "img/julioperfo.png",
         semblanza: "Artista corporal y de performance. Su práctica explora el cuerpo como territorio político, atravesado por estructuras de poder, disidencia y resistencia.",
-        portafolio: "https://ejemplo-portafolio.com",
+        portafolio: "",
         instagram: "https://www.instagram.com/julio_cns1/"
       },
       p13: {
@@ -547,7 +567,7 @@
         glifo: "img/malinalli.png",
         fotoPerformance: "img/perfofionna.png",
         semblanza: "Artista multidisciplinaria, visual y corporal. Combina el arte acción, corporal, la gráfica e ilustración investigando las consecuencias de la violencia corporal hacia personas gordas y racializadas, desde su punto de vista personal, usando conceptos dentro del amor, lo viceral y lo animal.",
-        portafolio: "https://ejemplo-portafolio.com",
+        portafolio: "",
         instagram: "https://www.instagram.com/alimentoparaestrellas/"
       },
       p15: {
@@ -556,7 +576,7 @@
         glifo: "img/miquiztli.png",
         fotoPerformance: "img/yaliperfo.png",
         semblanza: "Artista visual. Su trabajo gira en torno a la memoria, la ausencia, la vulnerabilidad donde a partir del duelo construye espacios en los que el dolor puede ser expuesto y sostenido",
-        portafolio: "https://ejemplo-portafolio.com",
+        portafolio: "",
         instagram: "https://www.instagram.com/morfeli_/"
       }
       // Para agregar más artistas, copia el bloque de p2, cámbialo a p3, p4... hasta p20
@@ -586,7 +606,7 @@
           glifo: imgActual,
           fotoPerformance: "https://placehold.co/600x700/1f2229/f7f5f0?text=Proximamente",
           semblanza: "Próximamente compartiremos la semblanza y el registro escénico de este glifo.",
-          portafolio: "#",
+          portafolio: "",
           instagram: "#"
         };
 
@@ -596,8 +616,20 @@
         nombreTxt.textContent = datos.nombre;
         semblanzaTxt.textContent = datos.semblanza;
 
-        linkPortafolio.href = datos.portafolio;
-        linkPortafolio.style.display = (datos.portafolio && datos.portafolio !== "#") ? "inline-block" : "none";
+        const tienePortafolio = datos.portafolio && datos.portafolio !== "#" && datos.portafolio !== "https://ejemplo-portafolio.com";
+
+        if (tienePortafolio) {
+          linkPortafolio.href = datos.portafolio;
+          linkPortafolio.textContent = "Portafolio";
+          linkPortafolio.className = "btn-nav";
+          linkPortafolio.removeAttribute("aria-disabled");
+        } else {
+          linkPortafolio.removeAttribute("href");
+          linkPortafolio.textContent = "Portafolio · Próximamente";
+          linkPortafolio.className = "btn-proximamente";
+          linkPortafolio.setAttribute("aria-disabled", "true");
+        }
+        linkPortafolio.style.display = "inline-block";
 
         linkInsta.href = datos.instagram;
         linkInsta.style.display = (datos.instagram && datos.instagram !== "#") ? "inline-block" : "none";
