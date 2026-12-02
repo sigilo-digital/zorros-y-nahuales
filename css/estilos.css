@@ -914,3 +914,42 @@ body:has(main.biombo-codice) footer {
   padding: 3rem 5% !important;
   box-sizing: border-box !important;
 }
+/* =========================================================
+   UNIFICACIÓN DE BARRA SUPERIOR EN TODAS LAS SECCIONES
+   (Misma altura, alineación y presencia que Axcan y Amoxtli)
+   ========================================================= */
+.barra-superior {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100%;
+  padding: 1.2rem 1.5rem 0.6rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  z-index: 1000;
+  pointer-events: auto !important;
+}
+
+.barra-superior nav {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.barra-superior .btn-nav {
+  box-shadow: none !important;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .barra-superior {
+    padding: 0.75rem 0.75rem 0.4rem !important;
+  }
+}
